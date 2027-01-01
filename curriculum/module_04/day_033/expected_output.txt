@@ -1,0 +1,8 @@
+              simple       log
+date                          
+2023-01-03       NaN       NaN
+2023-01-04  0.010314  0.010261
+2023-01-05 -0.010605 -0.010661
+True total return: 117.37%
+Sum of simple returns: 87.35%
+From summed log returns: 117.37%

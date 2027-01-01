@@ -1,0 +1,29 @@
+{
+  "day": 25,
+  "module": 3,
+  "title": "Timestamps: exact moments in time",
+  "objective": "Convert between Unix timestamps and readable datetimes.",
+  "concept": "A `datetime` is a date plus a time:\n\n```\nfrom datetime import datetime, timezone\ndatetime(2025, 10, 1, 14, 30)\n```\n\nMany exchanges send a **Unix timestamp** instead: the time elapsed since 1 January 1970 UTC, in seconds or milliseconds.\n\n```\ndatetime.fromtimestamp(ms / 1000, timezone.utc)\n```\n\n- 10 digits means seconds, and 13 digits means milliseconds.\n- Always pass `timezone.utc`. Without it Python uses your computer's local time.\n\nGo the other way with `dt.timestamp()`.",
+  "trading_example": "This genuine Binance file has hourly bars stamped in milliseconds. Forget to divide by 1000 and the conversion fails or lands thousands of years away. Forget the time zone and your bars shift by hours.",
+  "challenge": "Write `to_utc(value)` that converts a Unix timestamp in **seconds or milliseconds** to a UTC datetime. Treat values above 100,000,000,000 as milliseconds.",
+  "hints": [
+    "Use `if value > 100_000_000_000:` and divide by 1000 inside it.",
+    "Return `datetime.fromtimestamp(value, timezone.utc)`."
+  ],
+  "solution_explanation": "Both calls describe the same moment. Normalising units at the entrance means later code never has to wonder which one it has.",
+  "takeaway": "Check seconds versus milliseconds, and always convert with an explicit UTC time zone.",
+  "quiz": {
+    "question": "How many digits does a current Unix timestamp in milliseconds have?",
+    "options": [
+      "13",
+      "10",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Seconds have 10 digits at present. Milliseconds add three more."
+  },
+  "packages": [],
+  "datasets": [
+    "btcusd_1h"
+  ]
+}

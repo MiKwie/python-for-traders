@@ -1,0 +1,33 @@
+{
+  "day": 36,
+  "module": 4,
+  "title": "Volatility: rolling and annualised",
+  "objective": "Measure how volatility changes over time.",
+  "concept": "Volatility is the standard deviation of returns. Annualise a daily figure by multiplying by the square root of the periods per year.\n\nOne number for three years hides a lot. A **rolling** window recalculates it for each day, using only the last n days:\n\n```\nvol = returns.rolling(20).std() * np.sqrt(252)\n```\n\nThe first 19 results are NaN, because the window is not full yet. That is correct: leave them.\n\nUse 252 for stocks and 365 for crypto, which trades every day.",
+  "trading_example": "**Volatility targeting** adjusts size so risk stays level: position weight is target volatility divided by current volatility. When markets get wild, size falls automatically.",
+  "challenge": "Write `vol_target_weight(returns, target, window=20, max_weight=1.5)`. Return a Series: `target` divided by annualised rolling volatility (252 periods), limited to `max_weight`.",
+  "hints": [
+    "First compute `vol = returns.rolling(window).std() * np.sqrt(252)`.",
+    "Limit from above with `.clip(upper=max_weight)`."
+  ],
+  "solution_explanation": "The cap matters. In very calm markets the formula would ask for huge leverage, just before volatility returns.",
+  "takeaway": "Volatility moves in regimes. Measure it on a rolling window and scale by the square root of time.",
+  "quiz": {
+    "question": "Daily volatility is 1%. What is the approximate annual volatility for a stock?",
+    "options": [
+      "15.9%",
+      "252%",
+      "12%"
+    ],
+    "answer": 0,
+    "explanation": "1% times the square root of 252, which is about 15.87."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "btcusd"
+  ]
+}

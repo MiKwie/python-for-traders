@@ -1,0 +1,2 @@
+gold: 16 entries, in the market 50% of days
+btcusd: 17 entries, in the market 49% of days

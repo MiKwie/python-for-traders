@@ -1,0 +1,27 @@
+{
+  "day": 1,
+  "module": 1,
+  "title": "Variables: name your trade",
+  "objective": "Store trade details in variables and use them to calculate P&L.",
+  "concept": "A **variable** is a name attached to a value. You create one with a single equals sign:\n\n```\nentry_price = 185.50\n```\n\nRead it as \"let `entry_price` refer to 185.50\". The value on the right is worked out first, then stored under the name on the left.\n\n- Names use lowercase letters, digits and underscores: `stop_loss`, not `stop loss`.\n- `print(...)` shows a value in the output console.\n- Text after `#` is a **comment**. Python ignores it.\n\nPython runs your code from top to bottom, so create a variable before you use it.",
+  "trading_example": "You buy 100 AAPL shares and sell them higher. On a blotter you would see entry, exit and size as labelled fields. Variables are those labels. Once the fields have names, the P&L formula reads like the sentence you would say aloud: exit minus entry, times size.",
+  "challenge": "You **short** 50 NVDA shares at 142.00 and cover at 136.50. A short profits when price falls. Calculate `pnl` from the three variables.\n\nReplace the `...` placeholder with your calculation.",
+  "hints": [
+    "For a long, P&L is exit minus entry. For a short, swap the two prices.",
+    "Put the subtraction in brackets, then multiply by `shares`."
+  ],
+  "solution_explanation": "The brackets make Python subtract first. The result is 5.50 per share times 50 shares, or 275.0. Because the formula uses variable names, changing one input updates the answer.",
+  "takeaway": "Variables turn a calculation into a reusable template: change the inputs, keep the logic.",
+  "quiz": {
+    "question": "What does `shares = 100` do?",
+    "options": [
+      "Asks whether shares equals 100",
+      "Stores the value 100 under the name shares",
+      "Prints 100"
+    ],
+    "answer": 1,
+    "explanation": "A single equals sign assigns a value. Asking whether two values are equal uses `==`, which arrives on Day 6."
+  },
+  "packages": [],
+  "datasets": []
+}

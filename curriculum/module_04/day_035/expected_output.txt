@@ -1,0 +1,13 @@
+count    751.0000
+mean       0.0012
+std        0.0161
+min       -0.0925
+25%       -0.0067
+50%        0.0013
+75%        0.0087
+max        0.1533
+Name: close, dtype: float64
+Skew: 0.83
+Excess kurtosis: 13.31
+Days beyond 3 standard deviations: 9
+A normal distribution predicts about: 2

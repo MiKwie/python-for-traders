@@ -1,0 +1,32 @@
+{
+  "day": 68,
+  "module": 7,
+  "title": "Parameterization: test a range fairly",
+  "objective": "Run a strategy across parameters and judge its stability.",
+  "concept": "Because our strategies are functions, testing many settings is just a loop:\n\n```\nfor fast in [10, 20, 30]:\n    for slow in [50, 100]:\n        ...\n```\n\n`continue` skips the rest of one round, which is useful for invalid combinations such as fast >= slow.\n\nCollect the results as dictionaries, build a DataFrame, and use `pivot` to make a grid:\n\n```\ntable.pivot(index=\"fast\", columns=\"slow\", values=\"result\")\n```\n\nDo **not** simply pick the best cell. Look for a **plateau**, an area where neighbouring values also work. A single good cell surrounded by poor ones is probably luck.",
+  "trading_example": "Test 100 combinations and some will look excellent by pure chance. This is called **data snooping**. The more you try, the more sceptical you must be about the winner. Days 79 and 95-100 return to this.",
+  "challenge": "Write `parameter_pairs(fasts, slows, min_ratio=2)` that returns a list of `(fast, slow)` tuples for which `slow` is at least `min_ratio` times `fast`. Keep the order: loop over fasts first, then slows.",
+  "hints": [
+    "Put the loop over slows inside the loop over fasts.",
+    "Append `(fast, slow)` when `slow >= min_ratio * fast`."
+  ],
+  "solution_explanation": "A minimum ratio removes combinations that make no sense before you test them. Fewer trials also mean fewer lucky winners.",
+  "takeaway": "Look for stable regions, not for the single best number.",
+  "quiz": {
+    "question": "Only one parameter combination out of 50 is profitable. What is the best interpretation?",
+    "options": [
+      "It is probably luck",
+      "You found the optimal setting",
+      "The other 49 contain bugs"
+    ],
+    "answer": 0,
+    "explanation": "A genuine effect usually survives small changes to the parameters."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "sp500"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "day": 39,
+  "module": 4,
+  "title": "Data validation: trust, but verify",
+  "objective": "Write automatic checks that catch bad market data.",
+  "concept": "Bad data rarely raises an error. It just produces a wonderful, wrong backtest. Check for the impossible and the suspicious:\n\n- **Impossible**: high below low, a close outside the high-low range, prices of zero or less\n- **Suspicious**: a huge one-day move, a long gap in dates\n\n`.any()` is True if at least one value is True. `.sum()` counts them.\n\n`df.index.to_series().diff()` gives the time between rows. Compare it with `pd.Timedelta(days=5)`.\n\nInvestigate suspicious rows by hand. Do not delete them automatically: some of the wildest moves are genuine.",
+  "trading_example": "AAPL's largest day in this file is real. It belongs to the tariff turmoil of April 2025. A filter that silently removed it would make the stock look safer than it was.",
+  "challenge": "Write `find_problems(df, max_move=0.25)` that returns a **list of strings**. Add `\"high below low\"`, `\"non-positive close\"` and `\"suspicious move\"` for each problem that occurs at least once, in that order. Clean data returns an empty list.",
+  "hints": [
+    "Pattern: `if (df[\"high\"] < df[\"low\"]).any():` then append the text.",
+    "For moves, use `df[\"close\"].pct_change().abs() > max_move`."
+  ],
+  "solution_explanation": "Returning a list, rather than stopping at the first problem, shows everything at once. The caller decides what to do about it.",
+  "takeaway": "Automate the checks, but review suspicious data by hand.",
+  "quiz": {
+    "question": "You find a genuine 15% one-day move. What should you do?",
+    "options": [
+      "Delete it as an outlier",
+      "Confirm it with a second source and keep it",
+      "Replace it with the average"
+    ],
+    "answer": 1,
+    "explanation": "Removing real extremes hides the very risk you are trying to measure."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold",
+    "treasury"
+  ]
+}

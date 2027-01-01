@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Downloaded runtime (rebuild with scripts/fetch_vendor_assets.py)
+app/vendor/
+# Provider terms do not grant redistribution of these (see docs/data_sources.md)
+data/raw/*
+data/processed/aapl.csv
+data/processed/sp500.csv
+data/processed/gold.csv
+# Secrets and local files
+.env
+.env.*
+*.key
+*.pem
+.vscode/
+.idea/
+*.log

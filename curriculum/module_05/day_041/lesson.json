@@ -1,0 +1,31 @@
+{
+  "day": 41,
+  "module": 5,
+  "title": "Rolling calculations: moving windows",
+  "objective": "Apply any statistic to a moving window of bars.",
+  "concept": "`rolling(n)` slides a window of the last n rows down a column. You then choose what to calculate:\n\n```\nclose.rolling(20).mean()\nhigh.rolling(20).max()\nlow.rolling(20).min()\nvolume.rolling(20).sum()\n```\n\nThe result sits on the window's **last** day, so it uses only data known at that close.\n\nThe first n - 1 rows are NaN. `min_periods=1` would fill them using shorter windows, but those early values are not comparable. It is usually better to leave them empty.\n\nTo exclude today, shift the result: `high.rolling(20).max().shift(1)`.",
+  "trading_example": "**Relative volume** compares today with the average of the previous 20 days. A reading of 2 means twice the normal activity. The baseline must exclude today, or a volume spike would inflate its own benchmark.",
+  "challenge": "Write `range_position(df, window)`. It shows where the close sits inside the high-low range of the last `window` days (today included): 0 at the lowest low and 1 at the highest high.",
+  "hints": [
+    "Calculate `top` from the high column and `bottom` from the low column with `rolling(window)`.",
+    "The position is `(close - bottom) / (top - bottom)`."
+  ],
+  "solution_explanation": "You have just built the core of the stochastic oscillator, %K, without the factor of 100.",
+  "takeaway": "`rolling(n)` plus a statistic is the basis of most indicators.",
+  "quiz": {
+    "question": "Why are the first 19 values of `rolling(20).mean()` empty?",
+    "options": [
+      "The window does not hold 20 values yet",
+      "The data file is incomplete",
+      "pandas starts counting at 20"
+    ],
+    "answer": 0,
+    "explanation": "A full window is needed before the result is comparable with later values."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

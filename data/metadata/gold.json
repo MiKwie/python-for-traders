@@ -1,0 +1,26 @@
+{
+  "instrument": "COMEX gold futures, front-month continuous",
+  "provider": "Yahoo Finance",
+  "symbol": "GC=F",
+  "frequency": "daily (exchange trading days)",
+  "timezone": "America/New_York",
+  "currency": "USD per troy ounce",
+  "price_adjustment": "Unadjusted continuous front-month series; contract rolls can create price gaps.",
+  "license": "Yahoo Finance data is for personal, informational use under Yahoo's terms. Do not redistribute this file; each user should download their own copy.",
+  "source_url": "https://finance.yahoo.com/quote/GC%3DF/history",
+  "dataset": "gold",
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "rows": 755,
+  "date_range": [
+    "2023-01-03",
+    "2025-12-31"
+  ],
+  "downloaded_at": "2026-12-31T15:07:01+00:00"
+}

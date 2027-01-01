@@ -1,0 +1,32 @@
+{
+  "day": 92,
+  "module": 10,
+  "title": "Project 2: validate the data",
+  "objective": "Add a data quality gate to your application.",
+  "concept": "The loader guarantees the **format**. Validation checks the **content**. Separate the severity:\n\n- **Errors** make a backtest meaningless: missing closes, prices of zero or less, too little data\n- **Warnings** need a look: large moves, long gaps\n\nA simple convention is to return a list of messages in which errors start with `\"ERROR\"` and warnings with `\"WARNING\"`. The caller stops at errors and prints warnings in the report.\n\n`text.startswith(\"ERROR\")` checks how a text begins.",
+  "trading_example": "Record the warnings in the report, even when you decide to continue. Readers can then judge for themselves whether a 15% day influenced the result.",
+  "challenge": "Write `validate_prices(df, min_rows=250, max_move=0.15)` that returns a list of messages, in this order:\n\n- `\"ERROR: only N rows\"` if there are fewer than `min_rows`\n- `\"ERROR: missing closes\"` if any close is NaN\n- `\"ERROR: non-positive closes\"` if any close is 0 or less\n- `\"WARNING: N moves above X%\"`, with the number of moves larger than `max_move` and the limit as a whole percentage",
+  "hints": [
+    "Pattern: `if df[\"close\"].isna().any(): problems.append(\"ERROR: missing closes\")`.",
+    "Count large moves with `(df[\"close\"].pct_change().abs() > max_move).sum()` and format the limit with `{max_move:.0%}`."
+  ],
+  "solution_explanation": "AAPL gets one warning: the genuine jump of 9 April 2025. It is a reason to be careful with the results, not a reason to delete the day.",
+  "takeaway": "Errors stop the analysis. Warnings go into the report.",
+  "quiz": {
+    "question": "A genuine 15% move triggers a warning. What do you do?",
+    "options": [
+      "Delete the day",
+      "Raise the limit until the warning disappears",
+      "Keep the data and mention it in the report"
+    ],
+    "answer": 2,
+    "explanation": "The move happened. Readers should know that a single day can influence the result."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold"
+  ]
+}

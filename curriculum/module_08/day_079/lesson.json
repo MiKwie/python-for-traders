@@ -1,0 +1,32 @@
+{
+  "day": 79,
+  "module": 8,
+  "title": "Out-of-sample testing",
+  "objective": "Choose parameters on one period and judge them on another.",
+  "concept": "Parameters chosen on the same data you measure will always look good. Split by **time**:\n\n- **In-sample**: choose the parameters here.\n- **Out-of-sample**: test **once**, without further changes.\n\n```\ntrain = close.loc[:\"2024-12-31\"]\ntest = close.loc[\"2025-01-01\":]\n```\n\nNever shuffle market data at random. Neighbouring days are related, and the future would leak into the training set.\n\nCalculate **indicators** on the full history, then measure **returns** on the test period. Otherwise the test period starts with an empty warm-up.\n\nIf you look at the test result and then change the strategy, the test data has become training data.",
+  "trading_example": "**Walk-forward** testing repeats this: optimise on two years, test on the next, move on. It mirrors what you would really have done and gives several tests instead of one.",
+  "challenge": "Write `choose_and_test(results, split)`. `results` is a DataFrame with one column of daily returns per parameter. Choose the column with the highest **mean** return up to and including `split`. Return a tuple: the name of that column, and its mean return **after** `split`.",
+  "hints": [
+    "Filter with `results[results.index <= split]` and `results[results.index > split]`.",
+    "`train.mean().idxmax()` gives the name of the best column."
+  ],
+  "solution_explanation": "A looked best in training but lost money afterwards. That is precisely the disappointment you want to meet in a test rather than in your account.",
+  "takeaway": "Choose on the past, test once on unseen data, and accept the answer.",
+  "quiz": {
+    "question": "The out-of-sample result is poor, so you adjust the rules and test again on the same period. What is wrong?",
+    "options": [
+      "The test period is no longer unseen data",
+      "Nothing, that is normal optimisation",
+      "You should have shuffled the data"
+    ],
+    "answer": 0,
+    "explanation": "Every look at the test set uses up some of its value as independent evidence."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "sp500"
+  ]
+}

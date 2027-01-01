@@ -1,0 +1,4 @@
+Days with a valid 200-day average: 553
+Share of days above it: 91%
+Latest close: 6846
+Latest SMA 50 / 200: 6803 / 6286

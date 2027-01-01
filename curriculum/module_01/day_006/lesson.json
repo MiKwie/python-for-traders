@@ -1,0 +1,27 @@
+{
+  "day": 6,
+  "module": 1,
+  "title": "Comparisons: price against levels",
+  "objective": "Compare values to produce True or False answers.",
+  "concept": "A **comparison** asks a question and returns a boolean:\n\n- `>` and `<`: greater than, less than\n- `>=` and `<=`: at least, at most\n- `==`: equal to\n- `!=`: not equal to\n\nYou can chain comparisons: `support < price < resistance`.\n\nRemember: `=` stores, `==` asks. And avoid `==` with calculated floats. Because of tiny rounding errors, check that the distance is small instead: `abs(a - b) < 0.00001`.",
+  "trading_example": "Has price broken resistance? Is it inside the range? Is reward at least twice the risk? Each is one comparison, and the answers feed straight into yesterday's `and`, `or` and `not`.",
+  "challenge": "For a long gold trade, calculate `reward_risk`. Then set `valid_trade` to True when the ratio is at least 2 **and** the spread is no more than 0.5.",
+  "hints": [
+    "Reward is `target - entry`. Risk is `entry - stop`.",
+    "\"At least\" is `>=`. \"No more than\" is `<=`. Join them with `and`."
+  ],
+  "solution_explanation": "Comparisons are evaluated before `and`, so no extra brackets are needed. The ratio is 2.5 and the spread is acceptable, so the trade is valid.",
+  "takeaway": "Comparisons turn price levels into booleans. Choose `>` or `>=` deliberately.",
+  "quiz": {
+    "question": "Which line asks whether `side` is \"BUY\"?",
+    "options": [
+      "side = \"BUY\"",
+      "side != \"BUY\"",
+      "side == \"BUY\""
+    ],
+    "answer": 2,
+    "explanation": "`==` compares. A single `=` would overwrite `side`."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,6 @@
+           close  vs_sma50     rsi  mom_60 trend
+market                                          
+aapl      271.86    -0.003  45.643   0.059  DOWN
+sp500    6845.50     0.006  51.034   0.016    UP
+gold     4341.10     0.035  52.314   0.092    UP
+btcusd  87648.22    -0.025  44.958  -0.204  DOWN

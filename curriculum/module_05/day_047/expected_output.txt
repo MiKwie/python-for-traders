@@ -1,0 +1,5 @@
+        momentum  risk_adjusted  rank
+aapl        0.06           5.25   2.0
+sp500       0.02           1.90   3.0
+gold        0.09           5.63   1.0
+btcusd     -0.30         -11.38   4.0

@@ -1,0 +1,4 @@
+{'AAPL': 150, 'MSFT': 40, 'NVDA': 25}
+150
+0
+LONG 50 AAPL

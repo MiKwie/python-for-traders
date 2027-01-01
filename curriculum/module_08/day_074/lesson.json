@@ -1,0 +1,31 @@
+{
+  "day": 74,
+  "module": 8,
+  "title": "Transaction costs",
+  "objective": "Charge costs on every position change.",
+  "concept": "Costs are paid when the **position changes**, not while it is held.\n\n```\nturnover = position.diff().abs().fillna(0)\ncost = turnover * bps / 10_000\nnet = position * returns - cost\n```\n\n**Basis points**: 1 bp is 0.01%, or 1/10,000.\n\nGoing from 0 to 1 has a turnover of 1. Reversing from +1 to -1 has a turnover of **2**, because you close one position and open another.\n\n**Break-even cost** is a useful figure: total gross return divided by total turnover. It is the cost per unit traded at which the strategy earns nothing.",
+  "trading_example": "Commission is just one part. The bid-ask spread, exchange fees, financing and borrow fees for shorts all count. Fast strategies are far more sensitive: at 200 round trips a year, 5 bp each way costs about 20% a year.",
+  "challenge": "Write `net_returns(position, returns, bps)` that subtracts costs for each change of position. A position in the first row counts as a trade from zero.",
+  "hints": [
+    "`position.diff().abs()` is NaN in the first row. Fill it with `position.abs()`.",
+    "Subtract `turnover * bps / 10_000` from `position * returns`."
+  ],
+  "solution_explanation": "On the last row the position reverses from long to short, so the turnover is 2 and the cost is 20 bp rather than 10.",
+  "takeaway": "Costs are turnover times rate. Trade less and they matter less.",
+  "quiz": {
+    "question": "You reverse from fully long to fully short at 10 bp per side. What does it cost?",
+    "options": [
+      "10 bp",
+      "0 bp",
+      "20 bp"
+    ],
+    "answer": 2,
+    "explanation": "Turnover is 2: one unit to close the long and one to open the short."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "sp500"
+  ]
+}

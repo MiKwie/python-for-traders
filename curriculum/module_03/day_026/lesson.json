@@ -1,0 +1,27 @@
+{
+  "day": 26,
+  "module": 3,
+  "title": "Time zones: align global markets",
+  "objective": "Convert times between exchanges correctly, including daylight saving.",
+  "concept": "A datetime without a time zone is called **naive**. One with a zone is **aware**. Only aware datetimes can be converted safely.\n\n```\nfrom zoneinfo import ZoneInfo\nny = ZoneInfo(\"America/New_York\")\nopening = datetime(2025, 3, 14, 9, 30, tzinfo=ny)\nopening.astimezone(ZoneInfo(\"Europe/London\"))\n```\n\n- `tzinfo=` **labels** a time with its zone.\n- `.astimezone()` **converts** it to another zone.\n\nUse names such as `America/New_York`, never fixed offsets. The names know the daylight saving rules.",
+  "trading_example": "The US and Europe change their clocks on different dates. For about three weeks each March, the New York open is at 13:30 in London rather than 14:30. A hard-coded 5-hour offset would be wrong for those weeks.",
+  "challenge": "Write `is_us_session(moment)`. It takes an **aware** datetime in any zone and returns True when it falls between 09:30 (included) and 16:00 (not included) New York time, Monday to Friday.",
+  "hints": [
+    "Convert first: `local = moment.astimezone(ZoneInfo(\"America/New_York\"))`.",
+    "Compare `time(9, 30) <= local.time() < time(16, 0)` and check `local.weekday() < 5`."
+  ],
+  "solution_explanation": "Convert to exchange time first, then apply exchange rules. The weekday must also come from the converted time, because it may be a different day there.",
+  "takeaway": "Store times in UTC, convert to the exchange zone for rules, and use named zones.",
+  "quiz": {
+    "question": "Why use \"America/New_York\" instead of a fixed UTC-5?",
+    "options": [
+      "It is shorter",
+      "The offset changes with daylight saving time",
+      "Python does not support offsets"
+    ],
+    "answer": 1,
+    "explanation": "New York is UTC-5 in winter and UTC-4 in summer. The named zone handles both."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,3 @@
+Final value: 153,340.96
+Shares held: 564, cash: 11.92
+Lowest value: 100,000.00

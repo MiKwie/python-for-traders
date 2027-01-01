@@ -1,0 +1,32 @@
+{
+  "day": 93,
+  "module": 10,
+  "title": "Project 3: calculate indicators",
+  "objective": "Add an indicator stage that does not change its input.",
+  "concept": "This stage turns prices into **features**: columns the strategy can use. The rules from Day 48 apply:\n\n- work on a copy\n- take the windows as parameters\n- use only current and past data\n\nOur strategy needs a fast and a slow average, plus the 20-day volatility for the report.\n\nA `ready` column marks rows where every indicator has a value. Later stages do not have to know how long each warm-up takes.",
+  "trading_example": "The longest window sets the start of your real test period. With a 200-day average on three years of data, more than a quarter of the history goes to the warm-up.",
+  "challenge": "Write `add_indicators(df, fast, slow)` that returns a **copy** with four new columns, in this order:\n\n- `sma_fast` and `sma_slow`\n- `vol_20`: annualised 20-day volatility (252 periods)\n- `ready`: True where all three have a value",
+  "hints": [
+    "Start with `out = df.copy()`. Volatility is `pct_change().rolling(20).std() * np.sqrt(252)`.",
+    "`out[[\"sma_fast\", \"sma_slow\", \"vol_20\"]].notna().all(axis=1)` is True when all three exist."
+  ],
+  "solution_explanation": "`all(axis=1)` checks across the columns. With windows of 20 and 50, row 50 is the first complete one.",
+  "takeaway": "Features go in as new columns on a copy, with a clear `ready` marker.",
+  "quiz": {
+    "question": "Why mark rows as `ready`?",
+    "options": [
+      "To make the table larger",
+      "So later stages know when all indicators are valid",
+      "To predict the next signal"
+    ],
+    "answer": 1,
+    "explanation": "The warm-up logic then lives in one place."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "day": 56,
+  "module": 6,
+  "title": "Indicator overlays: context on the chart",
+  "objective": "Add indicators on top of price and in a separate panel.",
+  "concept": "Indicators in **price units** (moving averages, bands) belong on the price chart. Those with their own scale (RSI, MACD) need their own panel.\n\n```\nfrom plotly.subplots import make_subplots\nfig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.7, 0.3])\nfig.add_trace(go.Scatter(...), row=1, col=1)\nfig.add_hline(y=70, row=2, col=1)\n```\n\nTo shade between two lines, draw the upper one first, then the lower one with `fill=\"tonexty\"` (\"fill to the next line\").\n\nCalculate indicators on the **full** history, then cut out the part you want to show. Otherwise the chart begins with an empty warm-up.",
+  "trading_example": "Overlays answer \"where is price relative to normal?\" at a glance. Keep it to two or three. If you need ten indicators to see a trade, there is probably no trade.",
+  "challenge": "Prepare the data for an overlay. Write `overlay_data(close, start, windows)` that returns a DataFrame with `close` and one column `sma_N` for each window N, beginning at `start`. Calculate on the full history first.",
+  "hints": [
+    "Start with `table = pd.DataFrame({\"close\": close})` and add columns in a loop: `table[f\"sma_{n}\"] = ...`",
+    "Cut at the very end: `return table.loc[start:]`."
+  ],
+  "solution_explanation": "Because the cut comes last, the 50-day average is already complete on the first visible day.",
+  "takeaway": "Price-scale indicators go on the price panel. Others get their own. Calculate first, cut later.",
+  "quiz": {
+    "question": "Where does RSI belong?",
+    "options": [
+      "On top of the price line",
+      "On a second y-axis over price",
+      "In a separate panel with its own scale"
+    ],
+    "answer": 2,
+    "explanation": "RSI runs from 0 to 100, which has nothing to do with the price scale."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

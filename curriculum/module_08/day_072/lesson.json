@@ -1,0 +1,31 @@
+{
+  "day": 72,
+  "module": 8,
+  "title": "Historical simulation: day by day",
+  "objective": "Simulate an account with cash, shares and orders in a loop.",
+  "concept": "There are two styles of backtest:\n\n- **Vectorised**: whole columns at once. Fast and short.\n- **Event-driven**: a loop over bars with cash and shares. Slower, but closer to reality.\n\nThe loop follows a strict order each day:\n\n1. Execute yesterday's decision at today's open.\n2. Value the account at today's close.\n3. Decide for tomorrow.\n\n`zip(a, b, c)` walks through several columns together.\n\nAccount value is always `cash + shares * price`. If a trade changes that value by anything other than costs, there is a bug.",
+  "trading_example": "The loop handles details that columns cannot: whole shares, leftover cash and limits. Professional teams often do research with vectors and confirm with an event-driven simulation.",
+  "challenge": "Write `simulate(opens, closes, signals, cash)` with the same daily order. All inputs are lists. Return a list with the account value at each close.",
+  "hints": [
+    "Loop with `for open_, close, signal in zip(opens, closes, signals):`.",
+    "Buy with `shares = cash // open_`, and only when `wanted == 1` and `shares == 0`."
+  ],
+  "solution_explanation": "The signal from day 1 is traded at the open of day 2: 10 shares at 10, leaving 5 in cash. Setting `wanted` at the end of the loop creates the one-day delay automatically.",
+  "takeaway": "Trade first, value second, decide last. The order prevents look-ahead.",
+  "quiz": {
+    "question": "Why is the signal stored at the **end** of each loop round?",
+    "options": [
+      "So it is only traded on the next day",
+      "To save memory",
+      "Because lists start at 0"
+    ],
+    "answer": 0,
+    "explanation": "Today's close produces the signal, so tomorrow is the first chance to act on it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

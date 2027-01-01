@@ -1,0 +1,6 @@
+# Example layout (made-up figures)
+
+| | CAGR | Sharpe |
+|---|---:|---:|
+| Strategy | 12.1% | 0.74 |
+| Buy and hold | 29.8% | 1.14 |

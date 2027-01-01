@@ -1,0 +1,32 @@
+{
+  "day": 76,
+  "module": 8,
+  "title": "Equity curves with costs",
+  "objective": "Compare gross, net and benchmark equity in one chart.",
+  "concept": "You can now put the parts together in one function: signal in, full results out. Keep gross and net side by side, because the gap between them is what trading costs you.\n\n```\nequity = pd.DataFrame({\n    \"gross\": (1 + gross).cumprod(),\n    \"net\": (1 + net).cumprod(),\n    \"hold\": (1 + returns).cumprod(),\n})\n```\n\nCompare all lines over the **same period**. If your strategy needs 50 days of warm-up, the benchmark should start on the same day. Otherwise you compare different markets.",
+  "trading_example": "A gross curve that rises steadily above a flat net curve is a typical picture of a strategy that works for the broker. Turn the cost setting up in the example and watch it happen.",
+  "challenge": "Write `equity_table(close, signal, bps)` that returns a DataFrame with the columns `gross`, `net` and `hold`: the growth of 1 for each, with positions delayed by one row.",
+  "hints": [
+    "Follow the example: position, returns, turnover, gross, net.",
+    "`(1 + table).cumprod()` compounds every column of a DataFrame at once."
+  ],
+  "solution_explanation": "The strategy pays 1% to enter and 1% to exit. After shifting, the first position is always 0, so filling the first turnover with 0 is correct here.",
+  "takeaway": "Always show gross, net and benchmark together, over the same dates.",
+  "quiz": {
+    "question": "Gross equity rises but net equity is flat. What does it mean?",
+    "options": [
+      "The backtest has a bug",
+      "The market did not move",
+      "The edge is about as large as the trading costs"
+    ],
+    "answer": 2,
+    "explanation": "There may be an effect, but not one you can keep after costs at this trading frequency."
+  },
+  "packages": [
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "gold"
+  ]
+}

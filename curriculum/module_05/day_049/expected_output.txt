@@ -1,0 +1,15 @@
+Days above (state): 445
+Crosses up (event): 8
+Cross dates:
+  2023-03-15
+  2023-11-14
+  2024-05-08
+  2024-08-29
+  2024-12-03
+  2025-03-06
+  2025-06-06
+  2025-07-11
+signal
+1    445
+0    307
+Name: count, dtype: int64

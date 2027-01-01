@@ -1,0 +1,27 @@
+{
+  "day": 3,
+  "module": 1,
+  "title": "Strings: tickers and trade labels",
+  "objective": "Work with text and build readable trade messages using f-strings.",
+  "concept": "Text is called a **string**. Wrap it in quotes: `\"AAPL\"`.\n\nStrings have **methods**, actions you call with a dot:\n\n- `\"aapl\".upper()` gives `\"AAPL\"`\n- `\" AAPL \".strip()` removes spaces at both ends\n- `\"EUR/USD\".replace(\"/\", \"\")` gives `\"EURUSD\"`\n\nAn **f-string** puts values inside text. Add `f` before the quote and use curly brackets:\n\n```\nf\"{ticker} at {price:.2f}\"\n```\n\nThe `:.2f` part means \"2 decimals\". Use `:,.2f` to add thousands separators.",
+  "trading_example": "Symbols arrive in inconsistent formats: `eurusd`, `EUR/USD`, `EURUSD `. If you do not standardise them, the same instrument looks like three. Clean the symbol first, then build the message.",
+  "challenge": "Clean `raw_symbol` into `symbol` so it reads `BTCUSD`: no spaces, no slash, upper case. Then build `message` so it reads exactly `SELL BTCUSD at 64,250.50`.",
+  "hints": [
+    "Methods can be chained: `raw_symbol.strip().upper()` and then one more for the slash.",
+    "The price format is `{price:,.2f}`."
+  ],
+  "solution_explanation": "Each method returns a new string, so they chain from left to right. The f-string then inserts the values and formats the price with a comma and 2 decimals.",
+  "takeaway": "Clean text before you use it, and use f-strings for anything a person will read.",
+  "quiz": {
+    "question": "What does `\"aapl\".upper()` return?",
+    "options": [
+      "\"Aapl\"",
+      "\"AAPL\"",
+      "It changes nothing and returns an error"
+    ],
+    "answer": 1,
+    "explanation": "`.upper()` returns a new, upper-case string."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,12 @@
+def check(t):
+    kind = t.get("Position")
+    p = kind("TEST")
+    t.true(p.size == 0 and p.symbol == "TEST", "A new position should have size 0 and remember its symbol.", "New positions start empty")
+    p.buy(10, 100)
+    p.buy(30, 120)
+    t.true(p.size == 40, f"After buying 10 and 30 the size should be 40, not {p.size}.", "Size adds up")
+    t.true(abs(p.avg_price - 115) < 1e-9, f"10 at 100 and 30 at 120 average 115, not {p.avg_price}. Weight by quantity.", "Average price is weighted")
+    result = p.pnl(110)
+    t.true(result is not None and result is not ... and abs(result + 200) < 1e-9, "At 110, 40 shares bought at 115 lose 200.", "P&L is correct")
+    other = kind("OTHER")
+    t.true(other.size == 0, "Each object needs its own values. Store them on `self`.", "Objects are independent")

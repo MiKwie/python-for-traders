@@ -1,0 +1,36 @@
+{
+  "day": 59,
+  "module": 6,
+  "title": "Correlation heatmaps",
+  "objective": "Display a correlation matrix as a colour map.",
+  "concept": "A **heatmap** turns a table of numbers into colours:\n\n```\ngo.Heatmap(z=corr, x=corr.columns, y=corr.index,\n           zmin=-1, zmax=1, colorscale=\"RdBu\")\n```\n\nAlways fix the scale with `zmin=-1` and `zmax=1`. Otherwise the colours stretch to fit the data and a correlation of 0.2 may look extreme.\n\nShow the numbers inside the cells with `text=corr.round(2)` and `texttemplate=\"%{text}\"`.",
+  "trading_example": "A dark block reveals a cluster: positions that will move together. In the matrix below, look at which market stands apart from the others. Note that EUR/USD is an ECB fixing at 14:15 Frankfurt time, while the others are closing prices. Different times of day lower the measured correlation.",
+  "challenge": "Write `strongest_pair(corr)` that returns a tuple with the two names that have the highest correlation, ignoring each asset with itself. Put them in the order of the columns.",
+  "hints": [
+    "Use two loops over `range(len(names))`. Start the inner one at `i + 1` so every pair appears once.",
+    "Keep the best value so far, starting at -2, together with its pair. Read cells with `corr.iloc[i, j]`."
+  ],
+  "solution_explanation": "Starting the inner loop at `i + 1` skips the diagonal, where every value is 1, and avoids counting A-B and B-A twice.",
+  "takeaway": "Fix the colour scale from -1 to 1, and print the numbers in the cells.",
+  "quiz": {
+    "question": "Why set `zmin=-1` and `zmax=1`?",
+    "options": [
+      "So a colour always means the same correlation",
+      "To remove negative values",
+      "To make the chart load faster"
+    ],
+    "answer": 0,
+    "explanation": "A fixed scale makes heatmaps comparable over time and between portfolios."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd",
+    "eurusd"
+  ]
+}

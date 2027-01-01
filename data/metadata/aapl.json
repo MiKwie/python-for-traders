@@ -1,0 +1,26 @@
+{
+  "instrument": "Apple Inc. common stock",
+  "provider": "Yahoo Finance",
+  "symbol": "AAPL",
+  "frequency": "daily (exchange trading days)",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "price_adjustment": "Split-adjusted by the provider; NOT adjusted for dividends.",
+  "license": "Yahoo Finance data is for personal, informational use under Yahoo's terms. Do not redistribute this file; each user should download their own copy.",
+  "source_url": "https://finance.yahoo.com/quote/AAPL/history",
+  "dataset": "aapl",
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "rows": 752,
+  "date_range": [
+    "2023-01-03",
+    "2025-12-31"
+  ],
+  "downloaded_at": "2026-12-31T15:07:00+00:00"
+}

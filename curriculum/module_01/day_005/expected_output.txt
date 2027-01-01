@@ -1,0 +1,2 @@
+Can buy: True
+Can buy during blackout: False

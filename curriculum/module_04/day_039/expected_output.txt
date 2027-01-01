@@ -1,0 +1,7 @@
+aapl: 752 rows, 0 missing, 0 long gaps
+  Impossible bars: 0
+  Largest move: +15.3% on 2025-04-09
+gold: 755 rows, 0 missing, 0 long gaps
+  Impossible bars: 0
+  Largest move: -5.7% on 2025-10-21
+treasury: 749 rows, 0 missing, 0 long gaps

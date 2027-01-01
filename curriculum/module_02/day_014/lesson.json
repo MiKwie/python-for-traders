@@ -1,0 +1,27 @@
+{
+  "day": 14,
+  "module": 2,
+  "title": "Sets: unique symbols and overlaps",
+  "objective": "Remove duplicates and compare groups of symbols.",
+  "concept": "A **set** holds unique values with no order:\n\n```\nsymbols = {\"AAPL\", \"MSFT\"}\n```\n\nTurn a list into a set to drop duplicates: `set(trades)`.\n\nCompare sets with:\n\n- `a & b`: in **both**\n- `a | b`: in **either**\n- `a - b`: in `a` but **not** in `b`\n\nBecause sets have no order, use `sorted(my_set)` to get a tidy list for display. An empty set is `set()`, because `{}` makes an empty dictionary.",
+  "trading_example": "Which instruments did I trade this week? Which watchlist names do I not hold yet? Do two strategies trade the same thing? These are set questions, answered in one line.",
+  "challenge": "Two strategies are running. Create `overlap` (symbols traded by both) and `momentum_only` (symbols only momentum trades). Both should be sets.",
+  "hints": [
+    "Convert each list first: `set(momentum)`.",
+    "Use `&` for the overlap and `-` for the difference."
+  ],
+  "solution_explanation": "Overlap reveals hidden concentration: AAPL and BTCUSD carry risk from both strategies.",
+  "takeaway": "Sets answer \"unique\", \"both\" and \"missing\" questions in one line.",
+  "quiz": {
+    "question": "What does `len(set([\"AAPL\", \"AAPL\", \"MSFT\"]))` return?",
+    "options": [
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The duplicate AAPL is dropped, leaving two unique symbols."
+  },
+  "packages": [],
+  "datasets": []
+}

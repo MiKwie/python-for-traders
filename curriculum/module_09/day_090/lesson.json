@@ -1,0 +1,27 @@
+{
+  "day": 90,
+  "module": 9,
+  "title": "Review: a robust order pipeline",
+  "objective": "Combine configuration, classes, errors and logging in one component.",
+  "concept": "Module 9 was about code you can **rely on**:\n\n- Parse and validate at the edge\n- Raise clear errors for bad input\n- Log decisions with levels\n- Keep state in classes and settings in configurations\n- Prove behaviour with tests\n\nYou can define your own error type in two lines, so callers can tell a risk rejection from a programming bug:\n\n```\nclass RiskError(Exception):\n    pass\n```\n\n`pass` means \"nothing more here\". `RiskError` inherits everything from `Exception`.",
+  "trading_example": "A **kill switch** is the most important part of any automated system. After a certain daily loss, no new orders go out, whatever the strategy says. It should be simple, tested and impossible to bypass by accident.",
+  "challenge": "Write a class `KillSwitch(max_loss)` with:\n\n- `record(pnl)`: adds to the daily P&L\n- `allowed()`: returns False once the loss has reached `max_loss`, and **stays** False even if later profits arrive\n- `reset()`: starts a new day",
+  "hints": [
+    "Store `self.daily_pnl = 0.0` and `self.triggered = False` in `__init__`.",
+    "In `record`, set `self.triggered = True` when `self.daily_pnl <= -self.max_loss`. `allowed` returns `not self.triggered`."
+  ],
+  "solution_explanation": "The flag gives the switch a memory. If you only compared the current P&L, an open position recovering slightly would switch trading back on.",
+  "takeaway": "Reliable systems validate at the edge, log decisions and stop themselves.",
+  "quiz": {
+    "question": "Why define your own `RiskError`?",
+    "options": [
+      "So a risk rejection can be told apart from a bug",
+      "It is faster than ValueError",
+      "Python requires one per class"
+    ],
+    "answer": 0,
+    "explanation": "The caller can catch exactly this error and let real bugs surface."
+  },
+  "packages": [],
+  "datasets": []
+}

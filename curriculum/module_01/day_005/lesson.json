@@ -1,0 +1,27 @@
+{
+  "day": 5,
+  "module": 1,
+  "title": "Booleans: yes or no conditions",
+  "objective": "Combine True and False values to express trade filters.",
+  "concept": "A **boolean** is either `True` or `False`. The capital letters matter.\n\nCombine booleans with three words:\n\n- `a and b` is True only when **both** are True\n- `a or b` is True when **at least one** is True\n- `not a` flips the value\n\n`not` is applied first, then `and`, then `or`. Brackets make the logic obvious:\n\n```\ncan_trade = (signal or override) and not halted\n```",
+  "trading_example": "Every trading checklist is boolean logic. Is the market open? Is the trend up? Is there a news blackout? You take the trade only when the full combination is True.",
+  "challenge": "Set `take_trade` to True when there is a breakout **or** a pullback setup, **and** the daily loss limit has **not** been hit.",
+  "hints": [
+    "Write the setup part first: `breakout or pullback`.",
+    "Put brackets around the `or` part, then add `and not loss_limit_hit`."
+  ],
+  "solution_explanation": "Without the brackets, Python would apply `and` before `or`. A breakout would then be allowed even after the loss limit was hit, which is a costly logic error.",
+  "takeaway": "Put brackets around `or` groups so risk rules always apply.",
+  "quiz": {
+    "question": "What is `True or False and False`?",
+    "options": [
+      "True",
+      "False",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "`and` is applied before `or`, so this is `True or (False and False)`, which is True."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,34 @@
+{
+  "day": 60,
+  "module": 6,
+  "title": "Review: a one-page market report",
+  "objective": "Combine several panels into one clear report.",
+  "concept": "A good report answers one question per panel:\n\n1. **Price and trend**: where are we?\n2. **Drawdown**: how much pain?\n3. **Volatility**: how risky is it now?\n\nPut the plotting in a function that takes data and a title. Then every market gets the same report, and you can compare them.\n\n`fig.tight_layout()` prevents labels from overlapping. `fig.savefig(\"report.png\")` writes the chart to a file.\n\nBefore you share a chart, check: title, units, legend, source, date range.",
+  "trading_example": "A consistent layout trains your eye. When every report looks the same, anything unusual stands out immediately.",
+  "challenge": "Write `two_panel(close, title)` that returns a figure with two panels: the close on top (with `title`) and the drawdown **in percent** below, drawn with `plot`.",
+  "hints": [
+    "Drawdown in percent is `(close / close.cummax() - 1) * 100`.",
+    "`axes[0].set_title(title)` sets the title of the top panel."
+  ],
+  "solution_explanation": "Returning the figure leaves the decision to the caller: display it, save it, or add more to it.",
+  "takeaway": "One question per panel, one layout for every market.",
+  "quiz": {
+    "question": "What should every shared chart include?",
+    "options": [
+      "At least five indicators",
+      "A 3D effect",
+      "A title, units and a date range"
+    ],
+    "answer": 2,
+    "explanation": "Without context, readers cannot tell what they are looking at."
+  },
+  "packages": [
+    "numpy",
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "gold",
+    "aapl"
+  ]
+}

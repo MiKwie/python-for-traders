@@ -1,0 +1,5 @@
+gross    1.429
+net      1.355
+hold     2.250
+Name: 2025-12-31 00:00:00, dtype: float64
+Position changes: 53

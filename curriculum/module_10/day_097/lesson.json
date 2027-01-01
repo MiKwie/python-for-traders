@@ -1,0 +1,32 @@
+{
+  "day": 97,
+  "module": 10,
+  "title": "Project 7: measure performance",
+  "objective": "Summarise strategy and benchmark with the same metrics.",
+  "concept": "One function, applied to **any** series of returns, gives comparable numbers. Report at least:\n\n- total return and CAGR\n- volatility and Sharpe\n- maximum drawdown\n\nApply it twice, to the strategy and to buy and hold.\n\nThis also makes the out-of-sample test simple: cut the series into two periods and call the same function for each.\n\nRound only for display. The function returns full precision.",
+  "trading_example": "A trend filter often gives up some return and reduces drawdown. Whether that is a good deal depends on the investor, so show both figures instead of a single verdict.",
+  "challenge": "Write `performance(returns, periods=252)` that returns a dictionary with `total_return`, `cagr`, `volatility`, `sharpe` (risk-free rate 0) and `max_drawdown`. The Sharpe ratio is 0.0 when volatility is 0. Drawdown counts from a starting value of 1.",
+  "hints": [
+    "`equity = (1 + returns).cumprod()`. CAGR is `equity.iloc[-1] ** (periods / len(returns)) - 1`.",
+    "Drawdown is `equity / equity.cummax().clip(lower=1) - 1`."
+  ],
+  "solution_explanation": "`mean * periods / volatility` is the same as `mean / std * sqrt(periods)`, only rearranged. The same function serves strategy, benchmark and both test periods.",
+  "takeaway": "The same function for strategy and benchmark makes the comparison fair.",
+  "quiz": {
+    "question": "The strategy earns less than buy and hold but has half the drawdown. What do you conclude?",
+    "options": [
+      "It depends on the goal, so report both figures",
+      "The strategy failed",
+      "The strategy is better"
+    ],
+    "answer": 0,
+    "explanation": "Return and risk are both relevant. The weighting is the investor's decision."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

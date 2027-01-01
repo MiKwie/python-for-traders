@@ -1,0 +1,27 @@
+{
+  "day": 94,
+  "module": 10,
+  "title": "Project 4: define the strategy",
+  "objective": "Describe your strategy as a validated configuration object.",
+  "concept": "Before any signal is calculated, write down **what** you are testing. The configuration is your specification in code:\n\n- a name for the report\n- the parameters\n- the cost assumption\n\nIt is a frozen dataclass, as on Day 88. Nobody can change parameters halfway through a run, and invalid combinations never get started.\n\nAdd a method `describe()` that puts the rules into one readable sentence. If you cannot do that, the strategy is too complicated.",
+  "trading_example": "Our hypothesis: trends persist long enough to cover the costs. The rule: long while the fast average is above the slow one, otherwise in cash. Decide now which result would prove you **wrong**, for example \"a net Sharpe below buy and hold out-of-sample\".",
+  "challenge": "Write the frozen dataclass `StrategyConfig` with `name: str`, `fast: int = 20`, `slow: int = 50` and `cost_bps: float = 5.0`.\n\n- Raise a `ValueError` unless `1 <= fast < slow`, and if `cost_bps` is negative.\n- `describe()` returns `\"NAME: long when SMA(20) > SMA(50), 5.0 bp costs\"` with the actual values.",
+  "hints": [
+    "The checks go in `__post_init__(self)`: `if not 1 <= self.fast < self.slow:`.",
+    "`describe(self)` returns an f-string that uses `self.name`, `self.fast` and so on."
+  ],
+  "solution_explanation": "The description is built from the real values, so the report can never disagree with what was actually calculated.",
+  "takeaway": "Write the specification first, including what would prove you wrong.",
+  "quiz": {
+    "question": "When should you decide what would disprove your idea?",
+    "options": [
+      "After the first backtest",
+      "Only if the result is poor",
+      "Before seeing any results"
+    ],
+    "answer": 2,
+    "explanation": "Afterwards it is too easy to find an excuse for keeping the idea."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,27 @@
+{
+  "day": 4,
+  "module": 1,
+  "title": "Arithmetic: position sizing",
+  "objective": "Use Python's arithmetic operators to size a position from risk.",
+  "concept": "The operators are:\n\n- `+  -  *  /` for add, subtract, multiply, divide\n- `**` for powers: `1.01 ** 2`\n- `//` for whole-number division, rounding down: `7 // 2` gives `3`\n- `%` for the remainder: `7 % 2` gives `1`\n\nPython follows normal maths order: powers, then multiply and divide, then add and subtract. Use brackets when in doubt.\n\n`abs(x)` removes a minus sign, which helps with distances.",
+  "trading_example": "Fixed-fractional sizing: risk a set share of the account, and divide by the risk per share. You cannot buy 266.67 shares, and rounding **up** would break your risk limit. `//` rounds down, which is exactly what you want here.",
+  "challenge": "Size a **short** MSFT trade. Entry is 420, the stop is 428 and the account is 80,000. Risk 0.5% of the account. Calculate `risk_amount`, `risk_per_share` and `shares` (rounded down).",
+  "hints": [
+    "For a short the stop is above the entry, so use `abs()` to keep the distance positive.",
+    "Use `//` to divide and round down in one step."
+  ],
+  "solution_explanation": "The risk budget is 400 USD and each share risks 8 USD, so the size is 50 shares. `abs()` makes the same code work for longs and shorts.",
+  "takeaway": "Position size is risk budget divided by risk per unit, always rounded down.",
+  "quiz": {
+    "question": "What is `17 // 5`?",
+    "options": [
+      "3.4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "`//` divides and rounds down. The remainder, 2, is what `17 % 5` gives."
+  },
+  "packages": [],
+  "datasets": []
+}

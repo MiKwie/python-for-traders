@@ -1,0 +1,3 @@
+aapl: 752 rows, 0 gaps, 0 duplicates, sorted True
+btcusd: 1096 rows, 0 gaps, 0 duplicates, sorted True
+eurusd: 766 rows, 0 gaps, 0 duplicates, sorted True

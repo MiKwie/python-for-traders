@@ -1,0 +1,32 @@
+{
+  "day": 42,
+  "module": 5,
+  "title": "SMA: the simple moving average",
+  "objective": "Calculate SMAs and use them to describe a trend.",
+  "concept": "A **simple moving average** is the mean of the last n closes, all weighted equally:\n\n```\nsma_50 = close.rolling(50).mean()\n```\n\n- A longer window is smoother but reacts later. The lag is roughly half the window.\n- When an old price leaves the window, the average moves even if today was quiet.\n\nComparing a Series with a Series gives True/False for every row: `close > sma_50`. Comparisons with NaN are always False, so the warm-up period counts as \"not above\".",
+  "trading_example": "\"Price above the 200-day average\" is a widely watched regime filter. Measuring how far price has stretched from the average, as a percentage, makes the idea comparable across instruments.",
+  "challenge": "Write `sma_distance(close, window)` that returns how far each close is from its SMA, as a fraction. A value of 0.05 means 5% above.",
+  "hints": [
+    "Calculate the SMA with `rolling(window).mean()`.",
+    "Divide the close by the SMA and subtract 1."
+  ],
+  "solution_explanation": "A percentage distance means the same at a price of 100 or 5,000, so one threshold can work for many instruments.",
+  "takeaway": "An SMA trades speed for smoothness, and it always lags.",
+  "quiz": {
+    "question": "What happens when you lengthen the SMA window?",
+    "options": [
+      "It reacts faster",
+      "It predicts further ahead",
+      "It becomes smoother but reacts later"
+    ],
+    "answer": 2,
+    "explanation": "More data in the average means more smoothing and more lag."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "day": 84,
+  "module": 9,
+  "title": "Logging: a flight recorder",
+  "objective": "Record what your program does, with levels of importance.",
+  "concept": "`print` is fine for exploring. For programs that run unattended, use the `logging` module:\n\n```\nimport logging\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s %(message)s\", force=True)\nlogging.info(\"Order sent\")\n```\n\nThe levels, in rising order:\n\n- `debug`: details for finding faults\n- `info`: normal events\n- `warning`: unusual, but the program continues\n- `error`: something failed\n\n`level=` sets the minimum that is recorded. `force=True` replaces an earlier setup. Add `%(asctime)s` to the format for timestamps and `filename=\"bot.log\"` to write to a file.\n\n**Never** log passwords or API keys.",
+  "trading_example": "After a bad day the first question is \"what happened, and in which order?\" A log answers it: signal, decision, order, fill. Without one, you are guessing.",
+  "challenge": "Write `process_fill(expected, actual, tolerance_bps=5)`. Calculate the slippage in basis points: `(actual / expected - 1) * 10_000`. Log a **warning** when its absolute value is above the tolerance, otherwise an **info** message. Return the slippage.",
+  "hints": [
+    "Calculate `slippage` first, then use `if abs(slippage) > tolerance_bps:`.",
+    "`logging.warning(\"Slippage %.1f bp\", slippage)` inserts the value into the text."
+  ],
+  "solution_explanation": "The level carries meaning. Later you can filter for warnings only and see the 5 unusual fills among 5,000 normal ones.",
+  "takeaway": "Log events with levels, and never log secrets.",
+  "quiz": {
+    "question": "Which level fits \"order was partly filled, continuing\"?",
+    "options": [
+      "debug",
+      "warning",
+      "error"
+    ],
+    "answer": 1,
+    "explanation": "It is unusual and worth knowing, but the program carries on."
+  },
+  "packages": [],
+  "datasets": []
+}

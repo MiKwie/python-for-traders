@@ -1,0 +1,27 @@
+{
+  "day": 86,
+  "module": 9,
+  "title": "Type hints: documented contracts",
+  "objective": "State which types a function expects and returns.",
+  "concept": "**Type hints** document inputs and outputs:\n\n```\ndef pnl(entry: float, exit_price: float, size: int) -> float:\n```\n\nMore examples:\n\n- `list[float]`: a list of floats\n- `dict[str, int]`: symbols to sizes\n- `float | None`: a float, or None when there is no result\n\nPython does **not** enforce them when the code runs. Their value lies elsewhere: your editor can warn you, autocomplete works better, and readers see at once what goes in and out. Tools such as `mypy` check a whole project.",
+  "trading_example": "Is `risk` a fraction (0.01) or a percentage (1)? Is `size` in shares or in lots? Type hints solve part of the ambiguity. A precise name and a docstring solve the rest: `risk_fraction: float`.",
+  "challenge": "Write `average_entry` with full type hints. It takes `fills`, a `list[tuple[int, float]]` with quantity and price, and returns `float | None`: the quantity-weighted average price, or `None` for an empty list.",
+  "hints": [
+    "The first line becomes `def average_entry(fills: list[tuple[int, float]]) -> float | None:`",
+    "Loop with `for quantity, price in fills:` and add up quantity and cost."
+  ],
+  "solution_explanation": "`-> float | None` warns every caller that there may be no result. `if not fills` is a common way to write \"if the list is empty\".",
+  "takeaway": "Hints do not change how code runs. They prevent misunderstandings.",
+  "quiz": {
+    "question": "What happens when you pass a string to a parameter hinted as `int`?",
+    "options": [
+      "Python runs anyway; only checking tools complain",
+      "Python raises a TypeError at once",
+      "The string is converted to an int"
+    ],
+    "answer": 0,
+    "explanation": "Hints are documentation for people and tools. Validate at runtime where it matters."
+  },
+  "packages": [],
+  "datasets": []
+}

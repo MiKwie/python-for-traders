@@ -1,0 +1,4 @@
+27186.0
+None
+{'prices': dict[str, float], 'symbol': <class 'str'>, 'return': float | None}
+abab

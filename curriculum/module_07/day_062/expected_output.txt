@@ -1,0 +1,2 @@
+always_long: valid True, long 100% of days
+above_average: valid True, long 58% of days

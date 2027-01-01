@@ -1,0 +1,31 @@
+{
+  "day": 67,
+  "module": 7,
+  "title": "Entry and exit logic: stops and targets",
+  "objective": "Simulate a trade bar by bar with a stop and a target.",
+  "concept": "Stops depend on the **path** price takes after entry, so a loop is the clearest tool. Use `itertuples()` to walk through the rows:\n\n```\nfor row in df.itertuples():\n    row.Index, row.low, row.close\n```\n\nTwo honest rules for daily bars:\n\n- If a bar touches **both** stop and target, assume the **stop** was hit first. You cannot know the order.\n- If a bar **opens** beyond the stop, you are filled at the open, not at your stop price.\n\n`return` inside the loop ends the function at the first exit.",
+  "trading_example": "Backtests that assume perfect stop fills look better than reality. Gaps through a stop are exactly the events that hurt most, so model them.",
+  "challenge": "Write `simulate_short(bars, stop, target)` with the same rules, reversed. The stop is **above** and the target **below**. Return a tuple: exit price and reason (`\"gap\"`, `\"stop\"`, `\"target\"` or `\"open\"`). If nothing is hit, use the last close.",
+  "hints": [
+    "For a short, check `row.open >= stop` first, then `row.high >= stop`, then `row.low <= target`.",
+    "After the loop: `return bars[\"close\"].iloc[-1], \"open\"`."
+  ],
+  "solution_explanation": "The order of the checks encodes your assumptions: gap first, stop second, target last. That is the conservative choice at every step.",
+  "takeaway": "When daily data leaves the order unclear, assume the worse outcome.",
+  "quiz": {
+    "question": "A daily bar touches both your stop and your target. What should a backtest assume?",
+    "options": [
+      "The target was hit first",
+      "Neither was hit",
+      "The stop was hit first"
+    ],
+    "answer": 2,
+    "explanation": "Daily bars do not show the order of events. The conservative assumption prevents inflated results."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

@@ -1,0 +1,3 @@
+PASSED test_normal_case
+PASSED test_short_uses_same_size
+PASSED test_zero_distance_is_rejected

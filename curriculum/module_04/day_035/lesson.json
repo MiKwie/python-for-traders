@@ -1,0 +1,31 @@
+{
+  "day": 35,
+  "module": 4,
+  "title": "Descriptive statistics: know the distribution",
+  "objective": "Summarise returns beyond the average.",
+  "concept": "`returns.describe()` prints count, mean, standard deviation and percentiles in one go. Add:\n\n- `returns.quantile(0.05)`: the value that only 5% of days fall below\n- `returns.skew()`: below 0 means a longer tail of losses\n- `returns.kurt()`: excess kurtosis; above 0 means **fat tails**\n\nA normal distribution has skew 0 and excess kurtosis 0. Market returns nearly always show fat tails: extreme days are far more frequent than a bell curve predicts.",
+  "trading_example": "The 5% quantile is the simplest form of historical **Value at Risk**: \"on 95% of days, the loss was smaller than this\". It does not say how bad the other 5% get. The average of those days does, and is called expected shortfall.",
+  "challenge": "Write `tail_risk(returns, level=0.05)` that returns a tuple: the VaR (the quantile at `level`) and the expected shortfall (the mean of returns **at or below** that quantile). Keep both as negative returns.",
+  "hints": [
+    "`var = returns.quantile(level)`",
+    "Filter with `returns[returns <= var]` and take the mean."
+  ],
+  "solution_explanation": "Expected shortfall is always at least as bad as VaR, because it averages only the days in the tail. The gap between them shows how fat the tail is.",
+  "takeaway": "Look at the tails, not just the average.",
+  "quiz": {
+    "question": "What does positive excess kurtosis tell you?",
+    "options": [
+      "Returns are positive on average",
+      "Extreme moves are more common than in a normal distribution",
+      "Volatility is falling"
+    ],
+    "answer": 1,
+    "explanation": "Fat tails mean more very large moves, in either direction."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

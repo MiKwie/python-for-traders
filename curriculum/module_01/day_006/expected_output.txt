@@ -1,0 +1,4 @@
+Above resistance: True
+Inside range: False
+Reward/risk: 2.5
+Meets 2:1 minimum: True

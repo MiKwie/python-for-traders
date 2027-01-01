@@ -1,0 +1,32 @@
+{
+  "day": 54,
+  "module": 6,
+  "title": "Candlesticks: open, high, low, close",
+  "objective": "Draw an interactive candlestick chart.",
+  "concept": "Plotly has a ready-made candlestick trace. Give it the four price columns:\n\n```\ngo.Candlestick(\n    x=df.index,\n    open=df[\"open\"], high=df[\"high\"],\n    low=df[\"low\"], close=df[\"close\"],\n)\n```\n\nStocks do not trade at weekends, which leaves gaps on a date axis. Hide them:\n\n```\nfig.update_xaxes(rangebreaks=[dict(bounds=[\"sat\", \"mon\"])])\n```\n\n`dict(a=1)` is another way to write `{\"a\": 1}`.\n\nThe range slider below the chart is on by default. Turn it off with `xaxis_rangeslider_visible=False`.",
+  "trading_example": "Show a few months at a time. Several hundred candles blur into a line, and then a line chart is the better choice. This example covers the volatile spring of 2025.",
+  "challenge": "Write `candles(df, start, end)` that returns a Plotly figure with candles for the dates from `start` to `end`, with the range slider turned off.",
+  "hints": [
+    "Select the dates with `df.loc[start:end]`.",
+    "Build the figure, call `fig.update_layout(xaxis_rangeslider_visible=False)`, and then `return fig`."
+  ],
+  "solution_explanation": "The function works for any OHLC table with a date index, because every dataset in this course uses the same column names.",
+  "takeaway": "Candles need four columns and a short window. Use a line for longer periods.",
+  "quiz": {
+    "question": "Why use `rangebreaks` on a stock chart?",
+    "options": [
+      "To hide weekends, when there is no trading",
+      "To set the price range",
+      "To remove outliers"
+    ],
+    "answer": 0,
+    "explanation": "Without it, a date axis leaves an empty gap every weekend."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

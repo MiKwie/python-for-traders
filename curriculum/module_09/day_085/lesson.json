@@ -1,0 +1,27 @@
+{
+  "day": 85,
+  "module": 9,
+  "title": "Classes: a position that knows itself",
+  "objective": "Bundle data and behaviour in your own type.",
+  "concept": "A **class** is a blueprint. An **object** is one thing built from it:\n\n```\nclass Position:\n    def __init__(self, symbol, size, entry):\n        self.symbol = symbol\n        self.size = size\n        self.entry = entry\n\n    def pnl(self, price):\n        return (price - self.entry) * self.size\n```\n\n- `__init__` runs when you create an object: `Position(\"AAPL\", 100, 185.5)`\n- `self` is the object itself. `self.size` is its stored value.\n- A function inside a class is a **method**: `position.pnl(190)`\n\nUse a class when data and actions belong together and the state **changes over time**. For a simple calculation, a function is enough.",
+  "trading_example": "An account is a good example. Cash, positions and fills must stay consistent. If every change goes through one method, no code can update the shares and forget the cash.",
+  "challenge": "Write a class `Position` with `__init__(self, symbol)`, starting with `size = 0` and `avg_price = 0.0`. Add a method `buy(quantity, price)` that updates both. The average price is weighted by quantity. Add a method `pnl(price)` that returns the unrealised P&L.",
+  "hints": [
+    "Total cost is `self.size * self.avg_price + quantity * price`.",
+    "Divide it by the new size, store the result, and then update `self.size`."
+  ],
+  "solution_explanation": "The cost has to be calculated while `self.size` still holds the old value. The order of the lines matters, because the object changes along the way.",
+  "takeaway": "Use classes for things with changing state, and functions for calculations.",
+  "quiz": {
+    "question": "What is `self`?",
+    "options": [
+      "The class itself",
+      "A reserved word for global variables",
+      "The object the method was called on"
+    ],
+    "answer": 2,
+    "explanation": "With `position.pnl(208)`, `self` is `position`."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,32 @@
+{
+  "day": 38,
+  "module": 4,
+  "title": "Drawdowns: the pain of holding",
+  "objective": "Calculate drawdowns and the maximum drawdown.",
+  "concept": "A **drawdown** is the fall from the highest point so far.\n\n`cummax()` gives the running maximum. Each row knows only the peak up to that day:\n\n```\npeak = close.cummax()\ndrawdown = close / peak - 1\n```\n\nDrawdown is 0 at a new high and negative below it. The **maximum drawdown** is `drawdown.min()`, and `drawdown.idxmin()` gives its date.\n\nRecovery is not symmetrical. After a loss of `d`, you need a gain of `1 / (1 - d) - 1` to get back. A 50% loss needs a 100% gain.",
+  "trading_example": "Most traders abandon a strategy because of its drawdown, not its average return. Ask yourself whether you could have held through this one before you decide on size.",
+  "challenge": "Write `max_drawdown(prices)` that returns a tuple: the maximum drawdown (a negative number) and the label of the **peak** that came before it.",
+  "hints": [
+    "Find the low point first: `trough = drawdown.idxmin()`.",
+    "The peak is the highest price up to the trough: `prices.loc[:trough].idxmax()`."
+  ],
+  "solution_explanation": "Limiting the search to prices before the trough matters. The overall highest price, 130, came after the drawdown and has nothing to do with it.",
+  "takeaway": "Drawdown is price divided by its running maximum, minus 1.",
+  "quiz": {
+    "question": "After a 20% drawdown, what gain brings you back to the peak?",
+    "options": [
+      "20%",
+      "40%",
+      "25%"
+    ],
+    "answer": 2,
+    "explanation": "0.80 times 1.25 equals 1."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "btcusd"
+  ]
+}

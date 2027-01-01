@@ -1,0 +1,31 @@
+{
+  "day": 99,
+  "module": 10,
+  "title": "Project 9: write the report",
+  "objective": "Generate a readable, honest research report automatically.",
+  "concept": "A report is text built from your results. Build it as a list of lines and join them:\n\n```\nlines = [\"# Title\", \"\", \"Some text\"]\nreport = \"\\n\".join(lines)\n```\n\n`\"\\n\".join(lines)` connects the parts with line breaks.\n\nA good research report contains:\n\n1. What was tested (from the config)\n2. Results next to the benchmark, in-sample and out-of-sample\n3. Data warnings\n4. Assumptions and **limitations**\n\nSince it is generated from the same objects as the calculation, it cannot contain outdated numbers.",
+  "trading_example": "The limitations section is the part professionals read first. A report without one looks like advertising. Say how many trades there were, how long the sample is, and what you did not model.",
+  "challenge": "Write `build_report(description, results, problems)`. `results` is a dictionary: label to metrics (as returned by `performance`). Return text with these lines:\n\n- `# Research report`, an empty line, the description, an empty line\n- for each result: `LABEL: return X%, Sharpe Y, max drawdown Z%` (1, 2 and 1 decimals)\n- an empty line, then `Data warnings: none` or `Data warnings: ` followed by the problems joined with `\"; \"`\n- `Limitations: past results do not predict future results.`",
+  "hints": [
+    "Loop over `results.items()` and format with `{metrics['total_return']:.1%}` and `{metrics['sharpe']:.2f}`.",
+    "Use `if problems:` with `\"; \".join(problems)`, otherwise \"none\"."
+  ],
+  "solution_explanation": "The function knows nothing about loading or calculating. It only turns finished results into text, so it is easy to test and to restyle.",
+  "takeaway": "Generate reports from results, and always state the limitations.",
+  "quiz": {
+    "question": "Which section makes a research report credible?",
+    "options": [
+      "Limitations and assumptions",
+      "A larger font for the return",
+      "Only the best-performing period"
+    ],
+    "answer": 0,
+    "explanation": "Readers trust results more when they can see what was not tested."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

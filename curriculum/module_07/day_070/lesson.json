@@ -1,0 +1,34 @@
+{
+  "day": 70,
+  "module": 7,
+  "title": "Review: a strategy library",
+  "objective": "Compare several strategies through one common interface.",
+  "concept": "You now have the building blocks:\n\n- Rules as named True/False columns\n- One interface: DataFrame in, signal out\n- States for positions, events for trades\n- Memory with mark-and-fill\n- Fixed-risk sizing\n- A look-ahead test\n\nA dictionary of strategies is a small **library**. You can loop over every strategy and every market with the same code.\n\nResist the urge to rank by return. You have not included costs, and three years is a short time. Module 8 deals with both.",
+  "trading_example": "The number of trades and the time in the market already tell you a lot. A strategy with four trades cannot be judged statistically, however good the result looks.",
+  "challenge": "Write `combine(signals, minimum)`. `signals` is a list of 1/0 Series. Return a 1/0 Series that is 1 when **at least** `minimum` strategies are long.",
+  "hints": [
+    "Put the signals side by side with `pd.concat(signals, axis=1)` and add across with `.sum(axis=1)`.",
+    "Compare with `minimum` and convert with `.astype(int)`."
+  ],
+  "solution_explanation": "Voting works because all strategies speak the same language. Remember Day 50, though: three trend strategies are not three independent opinions.",
+  "takeaway": "A shared interface turns single strategies into a library.",
+  "quiz": {
+    "question": "A strategy made 3 trades and 60% profit. What can you conclude?",
+    "options": [
+      "Very little, the sample is too small",
+      "It is a strong strategy",
+      "It has low risk"
+    ],
+    "answer": 0,
+    "explanation": "Three outcomes cannot separate skill from luck."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold",
+    "btcusd"
+  ]
+}

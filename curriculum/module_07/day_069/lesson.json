@@ -1,0 +1,32 @@
+{
+  "day": 69,
+  "module": 7,
+  "title": "Strategy debugging: find silent errors",
+  "objective": "Detect look-ahead bias and other silent bugs with systematic checks.",
+  "concept": "The most expensive bugs raise no error. They just make results look great. Checks that catch them:\n\n1. **Look at a few rows** around a trade and recalculate one by hand.\n2. **Compare counts**: do entries and exits match?\n3. **Truncation test** for look-ahead: calculate the signal on all data, then on data that ends earlier. Past signals must be **identical**.\n\nThe third one is powerful. If removing the future changes the past, your signal was using the future.\n\nAnd one rule of thumb: if a simple strategy shows a spectacular result, look for the bug first.",
+  "trading_example": "One missing `shift(1)` can turn a losing idea into a fortune on paper. The example shows the same rule with and without this mistake, on the same genuine data.",
+  "challenge": "Write `has_lookahead(strategy, df, cut)`. Calculate the signal on the full data and on `df.iloc[:cut]`. Return True if the first `cut` signals **differ** anywhere.",
+  "hints": [
+    "`full = strategy(df).iloc[:cut]` and `short = strategy(df.iloc[:cut])`.",
+    "`not full.equals(short)` is True when they differ."
+  ],
+  "solution_explanation": "Passing a function as an argument lets you test any strategy. With `cut` at 300 the last row shows the problem, because its \"tomorrow\" is gone. Try several cut points: one may happen to match by chance.",
+  "takeaway": "If deleting the future changes the past, the signal is cheating.",
+  "quiz": {
+    "question": "A signal uses the average of the **entire** price history. Is that a problem?",
+    "options": [
+      "No, averages are always safe",
+      "Only for intraday data",
+      "Yes, it uses prices from after each trade date"
+    ],
+    "answer": 2,
+    "explanation": "At any past date, the full-sample average was not known yet."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

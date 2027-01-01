@@ -1,0 +1,28 @@
+{
+  "day": 87,
+  "module": 9,
+  "title": "Unit tests: proof that code works",
+  "objective": "Write small automatic tests for trading functions.",
+  "concept": "A **unit test** calls a function with known inputs and checks the result:\n\n```\ndef test_long_profit():\n    assert pnl(\"LONG\", 100, 105, 10) == 50\n```\n\n`assert` does nothing when the condition is True and raises an `AssertionError` when it is False.\n\nTest three kinds of cases:\n\n- a **normal** case you can check by hand\n- **edges**: zero, empty, exactly at the limit\n- **invalid** input that should be rejected\n\nFor floats, compare with a tolerance: `abs(a - b) < 1e-9`.\n\nThe tool `pytest` finds all functions that start with `test_` and runs them. Whenever you fix a bug, add a test that would have caught it.",
+  "trading_example": "You will change your position sizing dozens of times. Tests tell you within a second whether something that used to work is now broken, before the market tells you.",
+  "challenge": "Write `run_tests(function)` that tests **any** drawdown function. `function(prices)` should return the maximum drawdown as a negative number, or 0. Use `assert` for at least these cases:\n\n- a list with a fall: `[100, 120, 90]` gives -0.25\n- a list that only rises gives 0\n\nYour tests are checked against one correct and two **faulty** versions. They must catch both faults.",
+  "hints": [
+    "Pattern: `assert abs(function([100, 120, 90]) - (-0.25)) < 1e-9`.",
+    "One faulty version measures the fall from the **first** price only. The other returns a drawdown even when prices only rise."
+  ],
+  "solution_explanation": "A test that never fails proves nothing. Checking your tests against deliberately broken code, known as mutation testing, shows whether they really protect you.",
+  "takeaway": "Test normal cases, edges and invalid input. Every fixed bug gets a test.",
+  "quiz": {
+    "question": "What does `assert x > 0` do when x is 5?",
+    "options": [
+      "Prints True",
+      "Raises an error",
+      "Nothing, the program continues"
+    ],
+    "answer": 2,
+    "explanation": "`assert` only acts when the condition is False."
+  },
+  "packages": [],
+  "datasets": [],
+  "local_exercise": "Run tests with pytest on your own computer (`pip install pytest`). Save this as `test_sizing.py`:\n\n```\nimport pytest\n\ndef position_size(capital, risk, entry, stop):\n    distance = abs(entry - stop)\n    if distance == 0:\n        raise ValueError(\"stop equals entry\")\n    return int(capital * risk // distance)\n\ndef test_normal_case():\n    assert position_size(100_000, 0.01, 50, 48) == 500\n\ndef test_zero_distance():\n    with pytest.raises(ValueError):\n        position_size(100_000, 0.01, 50, 50)\n```\n\nThen type `pytest` in the same folder."
+}

@@ -1,0 +1,34 @@
+{
+  "day": 65,
+  "module": 7,
+  "title": "Momentum strategy: rotate to strength",
+  "objective": "Rank several markets and hold the strongest, rebalancing monthly.",
+  "concept": "A **rotation** strategy works with a table of weights: one column per market, one row per date.\n\nRebalancing daily is expensive. To act once a month, find the last trading day of each month:\n\n```\nmonth = prices.index.to_period(\"M\")\nis_last = month != month.shift(-1)\n```\n\n`to_period(\"M\")` turns dates into months. A row is the last of its month when the next row belongs to another month. Using the calendar this way is not look-ahead: you know today that the month is ending.\n\n`rank(axis=1, ascending=False) <= 2` marks the two strongest markets on each date.",
+  "trading_example": "A sensible addition is an **absolute** filter: hold a market only if its own momentum is positive. Otherwise keep that part in cash. \"Strongest\" may simply mean \"falling least\".",
+  "challenge": "Write `top_weights(momentum, n)`. For each row, give the `n` strongest markets a weight of `1 / n`, but only if their momentum is **positive**. All other weights are 0.",
+  "hints": [
+    "`momentum.rank(axis=1, ascending=False) <= n` marks the strongest.",
+    "Combine with `momentum > 0`, convert to float and divide by `n`."
+  ],
+  "solution_explanation": "In the second row only C is positive, so half of the capital stays in cash. The strategy reduces risk by itself when few markets are rising.",
+  "takeaway": "Rank for relative strength, and filter for absolute strength.",
+  "quiz": {
+    "question": "Why also require positive momentum?",
+    "options": [
+      "To increase the number of trades",
+      "Because ranks can be negative",
+      "The strongest market may still be falling"
+    ],
+    "answer": 2,
+    "explanation": "In a broad sell-off, the top-ranked market can still be losing money."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

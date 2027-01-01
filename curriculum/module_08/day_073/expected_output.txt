@@ -1,0 +1,8 @@
+AAPL
+  Same close: 49.5%
+  Next open:  53.4%
+  Next close: 51.7%
+BTCUSD
+  Same close: 88.5%
+  Next open:  88.5%
+  Next close: 86.4%

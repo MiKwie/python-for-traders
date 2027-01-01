@@ -1,0 +1,11 @@
+# Versions match the packages bundled for the browser (see scripts/fetch_vendor_assets.py).
+numpy==2.4.6
+pandas==3.0.2
+matplotlib==3.10.8
+plotly==7.3.0
+tzdata
+requests
+truststore
+pytest
+# Only needed for the optional real-browser tests (uses your installed Edge or Chrome).
+playwright

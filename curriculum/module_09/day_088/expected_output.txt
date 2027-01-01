@@ -1,0 +1,3 @@
+BacktestConfig(symbol='AAPL', fast=20, slow=100, cost_bps=5.0)
+Identical after loading: True
+Rejected: fast must be smaller than slow

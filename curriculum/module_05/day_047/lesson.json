@@ -1,0 +1,34 @@
+{
+  "day": 47,
+  "module": 5,
+  "title": "Momentum: rate of change",
+  "objective": "Measure and rank momentum across assets.",
+  "concept": "**Momentum**, or rate of change, is the return over the last n bars:\n\n```\nmomentum = close.pct_change(60)\n```\n\nA common research version **skips** the most recent month, because very short-term moves tend to reverse: `close.shift(21) / close.shift(252) - 1`.\n\nRaw momentum favours volatile assets. Divide it by volatility to compare fairly.\n\n`rank(ascending=False)` turns values into positions, with 1 as the strongest. With `axis=1` it ranks across the columns on each date.",
+  "trading_example": "There are two styles. **Time-series** momentum asks \"is this asset up against its own past?\" **Cross-sectional** momentum asks \"which asset is strongest?\" The first times a market, the second picks between markets.",
+  "challenge": "Write `leader(prices, window)` that returns a Series with the **name** of the asset with the highest momentum on each date. Leave out dates where momentum is not available yet.",
+  "hints": [
+    "Calculate `prices.pct_change(window).dropna()`.",
+    "`idxmax(axis=1)` returns the column name with the highest value in each row."
+  ],
+  "solution_explanation": "Dropping the warm-up rows first matters: there is no leader before the window is full.",
+  "takeaway": "Momentum is a return over n bars. Adjust for volatility before you compare assets.",
+  "quiz": {
+    "question": "What does cross-sectional momentum compare?",
+    "options": [
+      "An asset with its own past",
+      "Volume with price",
+      "Assets with each other"
+    ],
+    "answer": 2,
+    "explanation": "It ranks assets against each other at the same point in time."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

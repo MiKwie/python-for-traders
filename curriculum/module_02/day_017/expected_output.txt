@@ -1,0 +1,7 @@
+Trade 1: AAPL +420.00
+Trade 2: EURUSD -150.00
+Trade 3: AAPL -80.00
+Trade 4: GOLD +310.00
+AAPL total: +340.00
+EURUSD total: -150.00
+GOLD total: +310.00

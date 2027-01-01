@@ -1,0 +1,32 @@
+{
+  "day": 63,
+  "module": 7,
+  "title": "Moving-average crossover",
+  "objective": "Implement the classic crossover and find its trades.",
+  "concept": "The rule: long while the fast average is above the slow one, otherwise flat.\n\nThe signal is a **state**. The trades are its **changes**:\n\n```\nchange = signal.diff()\n```\n\n- `+1` means enter long\n- `-1` means exit\n\nThe first value of `diff` is NaN. Use `fillna(signal)` in case the strategy starts with a position.\n\nMark trades on a chart with `go.Scatter(mode=\"markers\", marker_symbol=\"triangle-up\")`.",
+  "trading_example": "Crossovers catch long trends and lose repeatedly in sideways markets, a pattern called **whipsaw**. Expect a low win rate and a few large winners. If you cannot tolerate that pattern, no parameter will save the strategy for you.",
+  "challenge": "Write `crossover_signal(df, fast=20, slow=50)` that returns 1 or 0 for each row. Then write `count_entries(signal)` that returns how many times the signal goes from 0 to 1. A signal that starts at 1 counts as an entry.",
+  "hints": [
+    "Compare the two rolling means and convert with `.astype(int)`.",
+    "`signal.diff().fillna(signal)` gives +1 at each entry, including a start at 1. Count with `(... == 1).sum()`."
+  ],
+  "solution_explanation": "There are only a few entries in three years. That is a tiny sample, so any performance figure for this strategy carries a lot of uncertainty.",
+  "takeaway": "The signal is a state. Its changes are your trades.",
+  "quiz": {
+    "question": "When does a crossover strategy usually suffer?",
+    "options": [
+      "In sideways, choppy markets",
+      "In long trends",
+      "When volume is high"
+    ],
+    "answer": 0,
+    "explanation": "Repeated false crosses lead to a string of small losses."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

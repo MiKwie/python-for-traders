@@ -1,0 +1,27 @@
+{
+  "day": 20,
+  "module": 2,
+  "title": "Review: trade journal report",
+  "objective": "Turn a list of trades into a compact performance report.",
+  "concept": "Choose the structure that fits the question:\n\n- **List**: ordered series, such as closes or trades\n- **Tuple**: a fixed record, or several return values\n- **Dictionary**: look up by name\n- **Set**: unique items and overlaps\n\nReal code nests them: a list of dictionaries, or a dictionary of lists. Read nested data from the outside in: `journal[0][\"pnl\"]` is \"first trade, then its P&L\".\n\nReturning a dictionary from a function is a neat way to give back several **named** results.",
+  "trading_example": "Expectancy is the average P&L per trade. It combines win rate with win and loss size, so it tells you more than win rate alone. A 40% win rate can still be a very good system.",
+  "challenge": "Write `summarise(pnls)` that returns a dictionary with the keys `trades`, `total`, `win_rate`, `expectancy` and `worst`. For an empty list, every value should be 0.",
+  "hints": [
+    "Start with `if len(pnls) == 0:` and return the report as it is.",
+    "Count winners in a loop. Expectancy is `sum(pnls) / len(pnls)` and worst is `min(pnls)`."
+  ],
+  "solution_explanation": "Handling the empty journal first avoids dividing by zero. Named keys make the result readable wherever it is used.",
+  "takeaway": "Pick the structure that matches the question, and return named results.",
+  "quiz": {
+    "question": "Which structure best stores symbol-to-size holdings?",
+    "options": [
+      "List",
+      "Set",
+      "Dictionary"
+    ],
+    "answer": 2,
+    "explanation": "You look up a size by its symbol, which is exactly what a dictionary does."
+  },
+  "packages": [],
+  "datasets": []
+}

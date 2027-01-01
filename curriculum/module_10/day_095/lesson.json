@@ -1,0 +1,31 @@
+{
+  "day": 95,
+  "module": 10,
+  "title": "Project 5: generate signals",
+  "objective": "Turn features and configuration into a signal column.",
+  "concept": "The signal stage follows the interface from Day 62: 1 for long, 0 for flat, known at the close.\n\nUse the `ready` column to stay flat during the warm-up:\n\n```\nlong = out[\"ready\"] & (out[\"sma_fast\"] > out[\"sma_slow\"])\n```\n\nThe function takes the **config** object instead of single numbers. When a parameter is added later, the calls stay the same.\n\nThen apply the truncation test from Day 69. It belongs in every project: calculate with and without the most recent data, and compare the past.",
+  "trading_example": "Look at the number of entries before looking at any return. Fewer than about 30 trades cannot support a statistical conclusion. A daily trend strategy over three years is well below that, so treat your results as an exercise in method.",
+  "challenge": "Write `generate_signals(features, config)`. `features` comes from `add_indicators`. Return a copy with a new column `signal`: 1 where the row is ready **and** the fast average is above the slow one, otherwise 0.",
+  "hints": [
+    "Work on `out = features.copy()`.",
+    "Combine the two conditions with `&` and convert with `.astype(int)`."
+  ],
+  "solution_explanation": "This version does not read `config` directly, because the windows were already applied in the indicator stage. Keeping it in the interface lets you add rules later, such as a volatility limit, without changing any caller.",
+  "takeaway": "Signals say what you want at the close. Everything about execution comes next.",
+  "quiz": {
+    "question": "The truncation test shows different past signals. What does it mean?",
+    "options": [
+      "The signal uses future data",
+      "The data file is too short",
+      "The strategy trades too often"
+    ],
+    "answer": 0,
+    "explanation": "Past decisions must not depend on what happened later."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

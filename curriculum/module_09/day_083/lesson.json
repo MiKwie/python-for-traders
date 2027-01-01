@@ -1,0 +1,27 @@
+{
+  "day": 83,
+  "module": 9,
+  "title": "Error handling: fail safely",
+  "objective": "Handle expected problems and raise clear errors of your own.",
+  "concept": "Use `try` and `except` for problems you **expect** and can deal with:\n\n```\ntry:\n    price = float(text)\nexcept ValueError:\n    price = None\n```\n\n- Catch a **specific** error. A bare `except:` hides real bugs.\n- Keep the `try` block short.\n- `except ValueError as error:` gives access to the message.\n\nTo report a problem, **raise** an error yourself:\n\n```\nraise ValueError(\"risk must be between 0 and 0.05\")\n```\n\nA loud failure is better than a wrong number that quietly travels on.",
+  "trading_example": "A corrupt price that silently becomes 0 can trigger a stop or produce an enormous position size. Decide case by case: skip this row, use a safe fallback, or stop trading.",
+  "challenge": "Write `parse_price(text)` that returns a positive float. Raise a `ValueError` when the text is not a number **or** when the price is zero or negative. Then write `safe_price(text, fallback)` that returns the fallback instead of failing.",
+  "hints": [
+    "`float(text)` already raises a ValueError for invalid text. You only need to add the check for `price <= 0`.",
+    "In `safe_price`, call `parse_price` inside `try` and return the fallback in `except ValueError:`."
+  ],
+  "solution_explanation": "One function is strict and the other forgiving. The caller chooses which behaviour fits, and the rule about valid prices exists only once.",
+  "takeaway": "Catch only what you expect. Raise clear errors for everything invalid.",
+  "quiz": {
+    "question": "What is wrong with a bare `except:`?",
+    "options": [
+      "It is slower",
+      "It only works with numbers",
+      "It hides unexpected bugs as well"
+    ],
+    "answer": 2,
+    "explanation": "A typo in your code would be swallowed just like a bad price."
+  },
+  "packages": [],
+  "datasets": []
+}

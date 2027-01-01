@@ -1,0 +1,31 @@
+{
+  "day": 62,
+  "module": 7,
+  "title": "Signal functions: one interface for all",
+  "objective": "Give every strategy the same inputs and outputs.",
+  "concept": "If all strategies share one **interface**, a single backtester can run them all. Our convention:\n\n- **Input**: a price DataFrame, plus parameters\n- **Output**: a Series named `signal` with the desired position at each close: 1 long, 0 flat, -1 short\n\nThe signal answers \"what position do I **want**, given what I know at this close?\" It contains no timing, costs or money. Those belong to the backtester.\n\nCheck the output automatically: `signal.isin([-1, 0, 1]).all()` confirms that only allowed values occur, and `signal.isna().any()` detects gaps.",
+  "trading_example": "This separation is how professional research systems work. The strategy proposes a position, risk management may reduce it, and execution trades the difference. Each part can be tested on its own.",
+  "challenge": "Write `momentum_signal(df, window=60)` following the interface: 1 when the return over `window` days is positive, -1 when it is negative, and 0 during the warm-up.",
+  "hints": [
+    "`momentum = df[\"close\"].pct_change(window)`. `np.sign(momentum)` gives 1, -1, 0 or NaN.",
+    "Replace NaN with `.fillna(0)`, then `.astype(int)`."
+  ],
+  "solution_explanation": "Filling the warm-up with 0 means \"no opinion, no position\". Leaving NaN there would spread through every later calculation.",
+  "takeaway": "One interface, many strategies, one backtester.",
+  "quiz": {
+    "question": "Where should transaction costs be calculated?",
+    "options": [
+      "Inside each signal function",
+      "In the backtester",
+      "In the data loader"
+    ],
+    "answer": 1,
+    "explanation": "The signal only states the desired position. The backtester handles timing and costs in the same way for every strategy."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

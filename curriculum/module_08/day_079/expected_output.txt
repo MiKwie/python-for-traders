@@ -1,0 +1,10 @@
+        in_sample  out_sample
+window                       
+10           1.16        0.19
+20           1.06        0.57
+50           1.62        1.69
+100          1.54        1.27
+150          1.18        1.01
+Chosen in-sample: 50
+In-sample Sharpe: 1.62
+Out-of-sample Sharpe: 1.69

@@ -1,0 +1,34 @@
+{
+  "day": 53,
+  "module": 6,
+  "title": "Line charts: compare several markets",
+  "objective": "Put several markets on one fair scale with a clear legend.",
+  "concept": "To compare markets with different prices, **rebase** them: divide each by its first value and multiply by 100.\n\n```\nrebased = prices / prices.iloc[0] * 100\n```\n\nDraw one line per column in a loop. Give each a `label`, then call `ax.legend()`.\n\nUseful extras:\n\n- `ax.axhline(100, linestyle=\"--\")`: a horizontal reference line\n- `linewidth=2`: a thicker line\n- `color=\"gray\"`: push less important lines into the background\n\nA second y-axis can make any two lines look related. Rebasing is the honest option.",
+  "trading_example": "\"Which performed better?\" cannot be read from raw prices of 270 and 6,800. Starting everything at 100 makes the answer obvious. Note that the start date you pick shapes the story.",
+  "challenge": "Write `plot_rebased(prices)`. It rebases every column to 100, draws one labelled line per column, adds a legend and **returns** the `ax`.",
+  "hints": [
+    "Loop with `for name in prices.columns:`.",
+    "Use `label=name` inside `ax.plot`, and call `ax.legend()` after the loop."
+  ],
+  "solution_explanation": "Dividing a table by its first row divides each column by its own starting price. Returning `ax` lets the caller add a title or more lines.",
+  "takeaway": "Rebase to 100 before you compare, and avoid double axes.",
+  "quiz": {
+    "question": "Why rebase prices to 100?",
+    "options": [
+      "It removes volatility",
+      "It shows relative performance from a common start",
+      "It adjusts for dividends"
+    ],
+    "answer": 1,
+    "explanation": "After rebasing, 120 means \"up 20% since the start\" for every line."
+  },
+  "packages": [
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold"
+  ]
+}

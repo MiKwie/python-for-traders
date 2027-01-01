@@ -1,0 +1,32 @@
+{
+  "day": 81,
+  "module": 9,
+  "title": "APIs: data on request",
+  "objective": "Turn a raw API response into a clean table.",
+  "concept": "An **API** lets your program ask another computer for data. The answer is usually JSON text.\n\nExchanges often send compact **lists of lists**, without column names. The documentation tells you what each position means. Your job:\n\n1. Parse the text with `json.loads`\n2. Name the columns\n3. Convert text to numbers, and timestamps to dates\n\n```\npd.DataFrame(rows, columns=[\"open_time\", \"open\", ...])\ndf[\"close\"].astype(float)\npd.to_datetime(df[\"open_time\"], unit=\"ms\", utc=True)\n```\n\nPrices often arrive as **strings**, to avoid rounding errors in transmission.",
+  "trading_example": "The text below has the layout of Binance's candle endpoint, shortened to six fields. The values are genuine hourly BTCUSDT bars from 1 October 2025. The browser course has no network access, so the response is stored in the code.",
+  "challenge": "Write `parse_quotes(text)` for a different API that returns `{\"symbol\": \"...\", \"quotes\": [{\"t\": seconds, \"bid\": \"...\", \"ask\": \"...\"}]}`. Return a **list of mid prices** as floats: the average of bid and ask.",
+  "hints": [
+    "`json.loads(text)[\"quotes\"]` is a list of dictionaries.",
+    "Convert both prices with `float(...)`, add them, divide by 2, and append."
+  ],
+  "solution_explanation": "Every API has its own layout, but the approach is always the same: parse, pick, convert. Without `float`, `+` would join the two strings into one.",
+  "takeaway": "Parse the JSON, name the fields, convert the types. Then it is ordinary data.",
+  "quiz": {
+    "question": "Why do exchanges often send prices as strings?",
+    "options": [
+      "To transmit the exact decimal value",
+      "Because JSON has no numbers",
+      "To make files smaller"
+    ],
+    "answer": 0,
+    "explanation": "Text keeps every digit. Many programs would turn a JSON number into an inexact float."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "btcusd_1h"
+  ],
+  "local_exercise": "Fetch live data on your own computer. Install the library with `pip install requests`, then run:\n\n```\nimport requests\n\nresponse = requests.get(\n    \"https://data-api.binance.vision/api/v3/klines\",\n    params={\"symbol\": \"BTCUSDT\", \"interval\": \"1h\", \"limit\": 5},\n    timeout=10,\n)\nresponse.raise_for_status()\nfor candle in response.json():\n    print(candle[:6])\n```\n\nThis is public market data and needs no API key. Check the provider's terms and rate limits first."
+}

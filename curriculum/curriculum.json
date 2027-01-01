@@ -1,0 +1,776 @@
+{
+  "title": "100 Days of Python for Traders",
+  "total_days": 100,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Python Foundations",
+      "summary": "P&L, pips, position sizing and risk/reward with core Python.",
+      "days": [
+        {
+          "day": 1,
+          "title": "Variables: name your trade",
+          "objective": "Store trade details in variables and use them to calculate P&L.",
+          "path": "curriculum/module_01/day_001",
+          "chart": false
+        },
+        {
+          "day": 2,
+          "title": "Numbers: integers and floats",
+          "objective": "Tell whole numbers from decimals and round results for display.",
+          "path": "curriculum/module_01/day_002",
+          "chart": false
+        },
+        {
+          "day": 3,
+          "title": "Strings: tickers and trade labels",
+          "objective": "Work with text and build readable trade messages using f-strings.",
+          "path": "curriculum/module_01/day_003",
+          "chart": false
+        },
+        {
+          "day": 4,
+          "title": "Arithmetic: position sizing",
+          "objective": "Use Python's arithmetic operators to size a position from risk.",
+          "path": "curriculum/module_01/day_004",
+          "chart": false
+        },
+        {
+          "day": 5,
+          "title": "Booleans: yes or no conditions",
+          "objective": "Combine True and False values to express trade filters.",
+          "path": "curriculum/module_01/day_005",
+          "chart": false
+        },
+        {
+          "day": 6,
+          "title": "Comparisons: price against levels",
+          "objective": "Compare values to produce True or False answers.",
+          "path": "curriculum/module_01/day_006",
+          "chart": false
+        },
+        {
+          "day": 7,
+          "title": "Conditions: if, elif and else",
+          "objective": "Make code take different actions in different market situations.",
+          "path": "curriculum/module_01/day_007",
+          "chart": false
+        },
+        {
+          "day": 8,
+          "title": "Loops: repeat a calculation",
+          "objective": "Use a `for` loop to repeat work and accumulate a result.",
+          "path": "curriculum/module_01/day_008",
+          "chart": false
+        },
+        {
+          "day": 9,
+          "title": "Functions: reusable trading formulas",
+          "objective": "Package a calculation as a function with inputs and a returned result.",
+          "path": "curriculum/module_01/day_009",
+          "chart": false
+        },
+        {
+          "day": 10,
+          "title": "Review: a pre-trade check",
+          "objective": "Combine variables, functions, conditions and loops in one pre-trade tool.",
+          "path": "curriculum/module_01/day_010",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Data Structures",
+      "summary": "Trade journals, holdings and OHLCV records in the right containers.",
+      "days": [
+        {
+          "day": 11,
+          "title": "Lists: a series of closes",
+          "objective": "Store many values in order and summarise them.",
+          "path": "curriculum/module_02/day_011",
+          "chart": false
+        },
+        {
+          "day": 12,
+          "title": "Tuples: fixed records",
+          "objective": "Group values that belong together and unpack them into names.",
+          "path": "curriculum/module_02/day_012",
+          "chart": false
+        },
+        {
+          "day": 13,
+          "title": "Dictionaries: portfolio holdings",
+          "objective": "Look up values by name instead of by position.",
+          "path": "curriculum/module_02/day_013",
+          "chart": false
+        },
+        {
+          "day": 14,
+          "title": "Sets: unique symbols and overlaps",
+          "objective": "Remove duplicates and compare groups of symbols.",
+          "path": "curriculum/module_02/day_014",
+          "chart": false
+        },
+        {
+          "day": 15,
+          "title": "Indexing: first, last and previous",
+          "objective": "Pick single items from a list by position.",
+          "path": "curriculum/module_02/day_015",
+          "chart": false
+        },
+        {
+          "day": 16,
+          "title": "Slicing: recent bars and windows",
+          "objective": "Take a section of a list to analyse a window of bars.",
+          "path": "curriculum/module_02/day_016",
+          "chart": false
+        },
+        {
+          "day": 17,
+          "title": "Looping over a trade journal",
+          "objective": "Loop over lists and dictionaries to calculate trade statistics.",
+          "path": "curriculum/module_02/day_017",
+          "chart": false
+        },
+        {
+          "day": 18,
+          "title": "Functions that work on collections",
+          "objective": "Write functions that take a list and return a new list or a summary.",
+          "path": "curriculum/module_02/day_018",
+          "chart": false
+        },
+        {
+          "day": 19,
+          "title": "Modules: use Python's toolbox",
+          "objective": "Import ready-made tools from Python's standard library.",
+          "path": "curriculum/module_02/day_019",
+          "chart": false
+        },
+        {
+          "day": 20,
+          "title": "Review: trade journal report",
+          "objective": "Turn a list of trades into a compact performance report.",
+          "path": "curriculum/module_02/day_020",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Market Data",
+      "summary": "Load, clean and align genuine market data.",
+      "days": [
+        {
+          "day": 21,
+          "title": "Files: read and write text",
+          "objective": "Open a file, read its lines, and write your own.",
+          "path": "curriculum/module_03/day_021",
+          "chart": false
+        },
+        {
+          "day": 22,
+          "title": "CSV: rows and columns",
+          "objective": "Read a CSV file into named fields and convert text to numbers.",
+          "path": "curriculum/module_03/day_022",
+          "chart": false
+        },
+        {
+          "day": 23,
+          "title": "JSON: structured metadata",
+          "objective": "Read and write JSON, the format used by most APIs and config files.",
+          "path": "curriculum/module_03/day_023",
+          "chart": false
+        },
+        {
+          "day": 24,
+          "title": "Dates: calendars and holding periods",
+          "objective": "Convert text to dates and calculate with them.",
+          "path": "curriculum/module_03/day_024",
+          "chart": false
+        },
+        {
+          "day": 25,
+          "title": "Timestamps: exact moments in time",
+          "objective": "Convert between Unix timestamps and readable datetimes.",
+          "path": "curriculum/module_03/day_025",
+          "chart": false
+        },
+        {
+          "day": 26,
+          "title": "Time zones: align global markets",
+          "objective": "Convert times between exchanges correctly, including daylight saving.",
+          "path": "curriculum/module_03/day_026",
+          "chart": false
+        },
+        {
+          "day": 27,
+          "title": "pandas: tables for market data",
+          "objective": "Load a price file with pandas and inspect it.",
+          "path": "curriculum/module_03/day_027",
+          "chart": false
+        },
+        {
+          "day": 28,
+          "title": "DataFrames: select and filter",
+          "objective": "Pick rows and columns, filter by condition, and add columns.",
+          "path": "curriculum/module_03/day_028",
+          "chart": false
+        },
+        {
+          "day": 29,
+          "title": "Missing data: find it, then decide",
+          "objective": "Detect gaps and choose a safe way to handle them.",
+          "path": "curriculum/module_03/day_029",
+          "chart": false
+        },
+        {
+          "day": 30,
+          "title": "Review: a clean data loader",
+          "objective": "Build one reusable function that loads and checks any price file.",
+          "path": "curriculum/module_03/day_030",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Data Analysis",
+      "summary": "Returns, volatility, correlation and drawdowns with NumPy and pandas.",
+      "days": [
+        {
+          "day": 31,
+          "title": "NumPy: calculate on whole arrays",
+          "objective": "Replace loops with fast calculations on entire arrays.",
+          "path": "curriculum/module_04/day_031",
+          "chart": false
+        },
+        {
+          "day": 32,
+          "title": "pandas operations: shift, sort, group",
+          "objective": "Compare rows with earlier rows and summarise by period.",
+          "path": "curriculum/module_04/day_032",
+          "chart": false
+        },
+        {
+          "day": 33,
+          "title": "Returns: simple and log",
+          "objective": "Calculate simple and log returns, and know when to use each.",
+          "path": "curriculum/module_04/day_033",
+          "chart": false
+        },
+        {
+          "day": 34,
+          "title": "Cumulative returns: compounding",
+          "objective": "Turn daily returns into a growth curve.",
+          "path": "curriculum/module_04/day_034",
+          "chart": false
+        },
+        {
+          "day": 35,
+          "title": "Descriptive statistics: know the distribution",
+          "objective": "Summarise returns beyond the average.",
+          "path": "curriculum/module_04/day_035",
+          "chart": false
+        },
+        {
+          "day": 36,
+          "title": "Volatility: rolling and annualised",
+          "objective": "Measure how volatility changes over time.",
+          "path": "curriculum/module_04/day_036",
+          "chart": false
+        },
+        {
+          "day": 37,
+          "title": "Correlation: diversification in numbers",
+          "objective": "Measure how assets move together, using returns.",
+          "path": "curriculum/module_04/day_037",
+          "chart": false
+        },
+        {
+          "day": 38,
+          "title": "Drawdowns: the pain of holding",
+          "objective": "Calculate drawdowns and the maximum drawdown.",
+          "path": "curriculum/module_04/day_038",
+          "chart": false
+        },
+        {
+          "day": 39,
+          "title": "Data validation: trust, but verify",
+          "objective": "Write automatic checks that catch bad market data.",
+          "path": "curriculum/module_04/day_039",
+          "chart": false
+        },
+        {
+          "day": 40,
+          "title": "Review: an asset risk report",
+          "objective": "Combine return, volatility, drawdown and tail risk into one report.",
+          "path": "curriculum/module_04/day_040",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Technical Indicators",
+      "summary": "Build SMA, EMA, RSI, ATR and more from scratch.",
+      "days": [
+        {
+          "day": 41,
+          "title": "Rolling calculations: moving windows",
+          "objective": "Apply any statistic to a moving window of bars.",
+          "path": "curriculum/module_05/day_041",
+          "chart": false
+        },
+        {
+          "day": 42,
+          "title": "SMA: the simple moving average",
+          "objective": "Calculate SMAs and use them to describe a trend.",
+          "path": "curriculum/module_05/day_042",
+          "chart": false
+        },
+        {
+          "day": 43,
+          "title": "EMA: weight recent prices more",
+          "objective": "Calculate an exponential moving average and see how it differs from an SMA.",
+          "path": "curriculum/module_05/day_043",
+          "chart": false
+        },
+        {
+          "day": 44,
+          "title": "RSI: relative strength index",
+          "objective": "Build Wilder's RSI step by step.",
+          "path": "curriculum/module_05/day_044",
+          "chart": false
+        },
+        {
+          "day": 45,
+          "title": "ATR: average true range",
+          "objective": "Measure volatility in price terms, including gaps, and use it for stops.",
+          "path": "curriculum/module_05/day_045",
+          "chart": false
+        },
+        {
+          "day": 46,
+          "title": "Bollinger Bands: relative extremes",
+          "objective": "Build volatility bands and measure position within them.",
+          "path": "curriculum/module_05/day_046",
+          "chart": false
+        },
+        {
+          "day": 47,
+          "title": "Momentum: rate of change",
+          "objective": "Measure and rank momentum across assets.",
+          "path": "curriculum/module_05/day_047",
+          "chart": false
+        },
+        {
+          "day": 48,
+          "title": "Indicator functions: a reusable toolkit",
+          "objective": "Design indicator functions that are consistent and safe to combine.",
+          "path": "curriculum/module_05/day_048",
+          "chart": false
+        },
+        {
+          "day": 49,
+          "title": "Signals: from indicator to decision",
+          "objective": "Convert indicator values into clean entry and exit signals.",
+          "path": "curriculum/module_05/day_049",
+          "chart": false
+        },
+        {
+          "day": 50,
+          "title": "Review: an indicator dashboard",
+          "objective": "Combine several indicators into one market overview.",
+          "path": "curriculum/module_05/day_050",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Visualization",
+      "summary": "Candlesticks, overlays, equity curves and heatmaps.",
+      "days": [
+        {
+          "day": 51,
+          "title": "Matplotlib: your first chart",
+          "objective": "Draw a labelled chart and understand its parts.",
+          "path": "curriculum/module_06/day_051",
+          "chart": true
+        },
+        {
+          "day": 52,
+          "title": "Plotly: interactive charts",
+          "objective": "Create a chart you can zoom, pan and hover over.",
+          "path": "curriculum/module_06/day_052",
+          "chart": true
+        },
+        {
+          "day": 53,
+          "title": "Line charts: compare several markets",
+          "objective": "Put several markets on one fair scale with a clear legend.",
+          "path": "curriculum/module_06/day_053",
+          "chart": true
+        },
+        {
+          "day": 54,
+          "title": "Candlesticks: open, high, low, close",
+          "objective": "Draw an interactive candlestick chart.",
+          "path": "curriculum/module_06/day_054",
+          "chart": true
+        },
+        {
+          "day": 55,
+          "title": "Volume charts: price and activity together",
+          "objective": "Stack a price panel over a volume panel with a shared time axis.",
+          "path": "curriculum/module_06/day_055",
+          "chart": true
+        },
+        {
+          "day": 56,
+          "title": "Indicator overlays: context on the chart",
+          "objective": "Add indicators on top of price and in a separate panel.",
+          "path": "curriculum/module_06/day_056",
+          "chart": true
+        },
+        {
+          "day": 57,
+          "title": "Equity curves: the story of a strategy",
+          "objective": "Plot the growth of an account against a benchmark.",
+          "path": "curriculum/module_06/day_057",
+          "chart": true
+        },
+        {
+          "day": 58,
+          "title": "Drawdown charts: see the risk",
+          "objective": "Chart drawdowns beneath the equity curve.",
+          "path": "curriculum/module_06/day_058",
+          "chart": true
+        },
+        {
+          "day": 59,
+          "title": "Correlation heatmaps",
+          "objective": "Display a correlation matrix as a colour map.",
+          "path": "curriculum/module_06/day_059",
+          "chart": true
+        },
+        {
+          "day": 60,
+          "title": "Review: a one-page market report",
+          "objective": "Combine several panels into one clear report.",
+          "path": "curriculum/module_06/day_060",
+          "chart": true
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Trading Strategies",
+      "summary": "Turn trading ideas into explicit, testable rules.",
+      "days": [
+        {
+          "day": 61,
+          "title": "Trading rules: from idea to specification",
+          "objective": "Translate a vague trading idea into rules a computer can follow.",
+          "path": "curriculum/module_07/day_061",
+          "chart": false
+        },
+        {
+          "day": 62,
+          "title": "Signal functions: one interface for all",
+          "objective": "Give every strategy the same inputs and outputs.",
+          "path": "curriculum/module_07/day_062",
+          "chart": false
+        },
+        {
+          "day": 63,
+          "title": "Moving-average crossover",
+          "objective": "Implement the classic crossover and find its trades.",
+          "path": "curriculum/module_07/day_063",
+          "chart": true
+        },
+        {
+          "day": 64,
+          "title": "Breakout strategies: Donchian channels",
+          "objective": "Code a breakout with separate entry and exit levels.",
+          "path": "curriculum/module_07/day_064",
+          "chart": false
+        },
+        {
+          "day": 65,
+          "title": "Momentum strategy: rotate to strength",
+          "objective": "Rank several markets and hold the strongest, rebalancing monthly.",
+          "path": "curriculum/module_07/day_065",
+          "chart": false
+        },
+        {
+          "day": 66,
+          "title": "Position management: size by risk",
+          "objective": "Convert signals into share counts using ATR-based risk.",
+          "path": "curriculum/module_07/day_066",
+          "chart": false
+        },
+        {
+          "day": 67,
+          "title": "Entry and exit logic: stops and targets",
+          "objective": "Simulate a trade bar by bar with a stop and a target.",
+          "path": "curriculum/module_07/day_067",
+          "chart": false
+        },
+        {
+          "day": 68,
+          "title": "Parameterization: test a range fairly",
+          "objective": "Run a strategy across parameters and judge its stability.",
+          "path": "curriculum/module_07/day_068",
+          "chart": true
+        },
+        {
+          "day": 69,
+          "title": "Strategy debugging: find silent errors",
+          "objective": "Detect look-ahead bias and other silent bugs with systematic checks.",
+          "path": "curriculum/module_07/day_069",
+          "chart": false
+        },
+        {
+          "day": 70,
+          "title": "Review: a strategy library",
+          "objective": "Compare several strategies through one common interface.",
+          "path": "curriculum/module_07/day_070",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Backtesting",
+      "summary": "Simulate honestly, with costs, slippage and out-of-sample tests.",
+      "days": [
+        {
+          "day": 71,
+          "title": "Backtesting fundamentals",
+          "objective": "Build the smallest correct backtest and know what it assumes.",
+          "path": "curriculum/module_08/day_071",
+          "chart": false
+        },
+        {
+          "day": 72,
+          "title": "Historical simulation: day by day",
+          "objective": "Simulate an account with cash, shares and orders in a loop.",
+          "path": "curriculum/module_08/day_072",
+          "chart": false
+        },
+        {
+          "day": 73,
+          "title": "Position shifting: when do you really trade?",
+          "objective": "Compare execution assumptions and measure how much they matter.",
+          "path": "curriculum/module_08/day_073",
+          "chart": false
+        },
+        {
+          "day": 74,
+          "title": "Transaction costs",
+          "objective": "Charge costs on every position change.",
+          "path": "curriculum/module_08/day_074",
+          "chart": false
+        },
+        {
+          "day": 75,
+          "title": "Slippage: the price you actually get",
+          "objective": "Model worse fills that grow with volatility and order size.",
+          "path": "curriculum/module_08/day_075",
+          "chart": false
+        },
+        {
+          "day": 76,
+          "title": "Equity curves with costs",
+          "objective": "Compare gross, net and benchmark equity in one chart.",
+          "path": "curriculum/module_08/day_076",
+          "chart": true
+        },
+        {
+          "day": 77,
+          "title": "Sharpe ratio: return per unit of risk",
+          "objective": "Calculate the Sharpe ratio properly and know its uncertainty.",
+          "path": "curriculum/module_08/day_077",
+          "chart": false
+        },
+        {
+          "day": 78,
+          "title": "Maximum drawdown and the Calmar ratio",
+          "objective": "Compare strategies by the pain they cause.",
+          "path": "curriculum/module_08/day_078",
+          "chart": false
+        },
+        {
+          "day": 79,
+          "title": "Out-of-sample testing",
+          "objective": "Choose parameters on one period and judge them on another.",
+          "path": "curriculum/module_08/day_079",
+          "chart": false
+        },
+        {
+          "day": 80,
+          "title": "Review: a complete backtest",
+          "objective": "Assemble timing, costs and metrics into one trustworthy function.",
+          "path": "curriculum/module_08/day_080",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Python Engineering",
+      "summary": "APIs, errors, logging, classes, tests and configuration.",
+      "days": [
+        {
+          "day": 81,
+          "title": "APIs: data on request",
+          "objective": "Turn a raw API response into a clean table.",
+          "path": "curriculum/module_09/day_081",
+          "chart": false
+        },
+        {
+          "day": 82,
+          "title": "HTTP requests: ask politely",
+          "objective": "Build request URLs and react correctly to status codes.",
+          "path": "curriculum/module_09/day_082",
+          "chart": false
+        },
+        {
+          "day": 83,
+          "title": "Error handling: fail safely",
+          "objective": "Handle expected problems and raise clear errors of your own.",
+          "path": "curriculum/module_09/day_083",
+          "chart": false
+        },
+        {
+          "day": 84,
+          "title": "Logging: a flight recorder",
+          "objective": "Record what your program does, with levels of importance.",
+          "path": "curriculum/module_09/day_084",
+          "chart": false
+        },
+        {
+          "day": 85,
+          "title": "Classes: a position that knows itself",
+          "objective": "Bundle data and behaviour in your own type.",
+          "path": "curriculum/module_09/day_085",
+          "chart": false
+        },
+        {
+          "day": 86,
+          "title": "Type hints: documented contracts",
+          "objective": "State which types a function expects and returns.",
+          "path": "curriculum/module_09/day_086",
+          "chart": false
+        },
+        {
+          "day": 87,
+          "title": "Unit tests: proof that code works",
+          "objective": "Write small automatic tests for trading functions.",
+          "path": "curriculum/module_09/day_087",
+          "chart": false
+        },
+        {
+          "day": 88,
+          "title": "Configuration: settings outside the code",
+          "objective": "Keep parameters in a validated configuration object.",
+          "path": "curriculum/module_09/day_088",
+          "chart": false
+        },
+        {
+          "day": 89,
+          "title": "Project organization: from script to package",
+          "objective": "Split code into modules and give it a clean starting point.",
+          "path": "curriculum/module_09/day_089",
+          "chart": false
+        },
+        {
+          "day": 90,
+          "title": "Review: a robust order pipeline",
+          "objective": "Combine configuration, classes, errors and logging in one component.",
+          "path": "curriculum/module_09/day_090",
+          "chart": false
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Final Project",
+      "summary": "Build a complete trading research workflow, one part per day.",
+      "days": [
+        {
+          "day": 91,
+          "title": "Project 1: load historical data",
+          "objective": "Write the data loader for your research application.",
+          "path": "curriculum/module_10/day_091",
+          "chart": false
+        },
+        {
+          "day": 92,
+          "title": "Project 2: validate the data",
+          "objective": "Add a data quality gate to your application.",
+          "path": "curriculum/module_10/day_092",
+          "chart": false
+        },
+        {
+          "day": 93,
+          "title": "Project 3: calculate indicators",
+          "objective": "Add an indicator stage that does not change its input.",
+          "path": "curriculum/module_10/day_093",
+          "chart": false
+        },
+        {
+          "day": 94,
+          "title": "Project 4: define the strategy",
+          "objective": "Describe your strategy as a validated configuration object.",
+          "path": "curriculum/module_10/day_094",
+          "chart": false
+        },
+        {
+          "day": 95,
+          "title": "Project 5: generate signals",
+          "objective": "Turn features and configuration into a signal column.",
+          "path": "curriculum/module_10/day_095",
+          "chart": false
+        },
+        {
+          "day": 96,
+          "title": "Project 6: run the backtest",
+          "objective": "Build the backtest engine for your application.",
+          "path": "curriculum/module_10/day_096",
+          "chart": false
+        },
+        {
+          "day": 97,
+          "title": "Project 7: measure performance",
+          "objective": "Summarise strategy and benchmark with the same metrics.",
+          "path": "curriculum/module_10/day_097",
+          "chart": false
+        },
+        {
+          "day": 98,
+          "title": "Project 8: visualize the results",
+          "objective": "Create the main chart for your research report.",
+          "path": "curriculum/module_10/day_098",
+          "chart": true
+        },
+        {
+          "day": 99,
+          "title": "Project 9: write the report",
+          "objective": "Generate a readable, honest research report automatically.",
+          "path": "curriculum/module_10/day_099",
+          "chart": false
+        },
+        {
+          "day": 100,
+          "title": "Project 10: your research application",
+          "objective": "Connect all the parts and review the complete workflow.",
+          "path": "curriculum/module_10/day_100",
+          "chart": true
+        }
+      ]
+    }
+  ]
+}

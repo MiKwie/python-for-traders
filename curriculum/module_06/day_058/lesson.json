@@ -1,0 +1,32 @@
+{
+  "day": 58,
+  "module": 6,
+  "title": "Drawdown charts: see the risk",
+  "objective": "Chart drawdowns beneath the equity curve.",
+  "concept": "An **underwater chart** fills the area between zero and the drawdown:\n\n```\nax.fill_between(dd.index, dd * 100, 0, color=\"tab:red\", alpha=0.4)\n```\n\nIt shows depth **and** duration, which equity curves tend to hide.\n\nTo mark a point, use `ax.annotate(\"text\", xy=(x, y))`, or `ax.scatter([x], [y])` for a dot.\n\nTo measure duration, count the days since the last peak. `(dd == 0).cumsum()` gives each stretch between peaks its own number. You can then group by it.",
+  "trading_example": "Depth tests your capital, duration tests your patience. Many traders can sit through a sharp 20% fall but give up after a year without a new high.",
+  "challenge": "Write `longest_drawdown(prices)` that returns the largest number of consecutive rows **below** a previous peak.",
+  "hints": [
+    "`below = prices < prices.cummax()` marks rows in a drawdown.",
+    "`group = (~below).cumsum()` changes at each new peak. Then use `below.groupby(group).sum().max()`."
+  ],
+  "solution_explanation": "Each new peak starts a new group. Adding up the True values within a group counts the rows under water. A simple loop with a counter works just as well.",
+  "takeaway": "Show depth and duration. Both decide whether you can live with a strategy.",
+  "quiz": {
+    "question": "What does an underwater chart show that a maximum drawdown figure does not?",
+    "options": [
+      "The win rate",
+      "The size of the account",
+      "How long each drawdown lasted"
+    ],
+    "answer": 2,
+    "explanation": "One number gives the depth. The chart also shows duration and frequency."
+  },
+  "packages": [
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "btcusd"
+  ]
+}

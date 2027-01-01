@@ -1,0 +1,2 @@
+A 20/50 trend filter improves risk-adjusted returns
+Rejected if: out-of-sample Sharpe is below buy and hold

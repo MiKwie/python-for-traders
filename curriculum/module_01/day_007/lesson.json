@@ -1,0 +1,27 @@
+{
+  "day": 7,
+  "module": 1,
+  "title": "Conditions: if, elif and else",
+  "objective": "Make code take different actions in different market situations.",
+  "concept": "An `if` block runs only when its condition is True:\n\n```\nif price > resistance:\n    signal = \"BUY\"\nelif price < support:\n    signal = \"SELL\"\nelse:\n    signal = \"HOLD\"\n```\n\n- Each condition line ends with a **colon**.\n- The lines that belong to it are **indented by 4 spaces**.\n- Python checks from top to bottom and runs only the **first** match.\n\n`elif` means \"otherwise, if\". `else` catches everything left over.",
+  "trading_example": "Trading rules are conditions with a priority order. Because the first match wins, put the most important rule first. An emergency exit belongs above an entry signal.",
+  "challenge": "Classify volatility. Set `regime` to `\"HIGH\"` when `vix` is 30 or more, `\"NORMAL\"` when it is 15 or more, and `\"LOW\"` otherwise. Set `size_multiplier` to 0.5, 1.0 and 1.25 for those regimes.",
+  "hints": [
+    "Add `elif vix >= 15:` and then `else:`, each with two indented lines.",
+    "You do not need `vix < 30` in the `elif`. Python only gets there if the first test failed."
+  ],
+  "solution_explanation": "Starting from the highest threshold keeps each test short. If you started with `vix >= 15`, a VIX of 40 would match it and never reach HIGH.",
+  "takeaway": "The first True condition wins, so order your rules by priority.",
+  "quiz": {
+    "question": "Two `elif` conditions are both True. What runs?",
+    "options": [
+      "Only the first one",
+      "Both, in order",
+      "Only the last one"
+    ],
+    "answer": 0,
+    "explanation": "Python stops at the first match and skips the rest of the chain."
+  },
+  "packages": [],
+  "datasets": []
+}

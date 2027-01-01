@@ -1,0 +1,4 @@
+aapl: close 271.86, ATR 3.97 (1.5%)
+  2-ATR stop for a long: 263.92
+gold: close 4341.10, ATR 91.18 (2.1%)
+  2-ATR stop for a long: 4158.74

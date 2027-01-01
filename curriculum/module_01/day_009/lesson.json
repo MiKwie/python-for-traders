@@ -1,0 +1,27 @@
+{
+  "day": 9,
+  "module": 1,
+  "title": "Functions: reusable trading formulas",
+  "objective": "Package a calculation as a function with inputs and a returned result.",
+  "concept": "A **function** is a named calculation you can reuse:\n\n```\ndef risk_reward(entry, stop, target):\n    return abs(target - entry) / abs(entry - stop)\n```\n\n- `def` starts the definition. The names in brackets are its **parameters**.\n- `return` hands the result back to whoever called it.\n- Nothing runs until you **call** it: `risk_reward(100, 98, 106)`.\n\nA parameter can have a **default**: `def fee(value, rate=0.001):`. The caller may then leave it out.\n\n`print` only shows a value. `return` gives you a value to use in the next calculation.",
+  "trading_example": "You calculate position size many times a day. Write the formula once, test it once, and call it for any trade. If the rule changes, you change it in one place.",
+  "challenge": "Write `trade_pnl(side, entry, exit_price, size, fee=0.0)`. For `\"LONG\"` the gross P&L is exit minus entry times size. For `\"SHORT\"` it is entry minus exit times size. Return gross P&L **minus the fee**.",
+  "hints": [
+    "Use `if side == \"LONG\":` and `else:` to calculate `gross`.",
+    "After the if/else, un-indent back to function level and `return gross - fee`."
+  ],
+  "solution_explanation": "The if/else decides the direction and the last line handles fees for both cases. The default `fee=0.0` keeps simple calls short.",
+  "takeaway": "Write each formula once as a function, then reuse it everywhere.",
+  "quiz": {
+    "question": "A function prints its result but has no `return`. What does `x = my_function()` store?",
+    "options": [
+      "None",
+      "The printed number",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "Without `return`, a function hands back the special value `None`."
+  },
+  "packages": [],
+  "datasets": []
+}

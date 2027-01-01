@@ -1,0 +1,8 @@
+AAPL
+  Maximum drawdown: -33.4% on 2025-04-08
+  Gain needed to recover: 50.2%
+  Days below a previous high: 87%
+BTCUSD
+  Maximum drawdown: -32.0% on 2025-11-22
+  Gain needed to recover: 47.1%
+  Days below a previous high: 90%

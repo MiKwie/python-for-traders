@@ -1,0 +1,31 @@
+{
+  "day": 66,
+  "module": 7,
+  "title": "Position management: size by risk",
+  "objective": "Convert signals into share counts using ATR-based risk.",
+  "concept": "A signal of 1 says \"long\". It does not say **how much**. Fixed-risk sizing:\n\n```\nshares = (capital * risk) // (atr * multiple)\n```\n\nAlso limit the size by available capital: `min(risk_shares, capital // price)`. In quiet markets the ATR is small, and the formula could ask for more than you own.\n\nFor whole columns, `np.minimum(a, b)` takes the smaller value in each row and `np.floor(x)` rounds down.",
+  "trading_example": "With a 2-ATR stop and 1% risk, a normal stop-out costs about 1% of capital in any market. A gap through the stop costs more. Fixed risk is a plan, not a guarantee.",
+  "challenge": "Write `position_shares(capital, price, atr, risk=0.01, multiple=2)` for single numbers. Return whole shares as an `int`, limited by both risk and cash. Return 0 when `atr` is zero or negative.",
+  "hints": [
+    "Handle `atr <= 0` first.",
+    "Return `int(min(by_risk, by_cash))`, using `//` for both."
+  ],
+  "solution_explanation": "In the second call the risk rule would allow 1,000 shares, worth 200,000. The cash limit stops it at 500 and prevents unintended leverage.",
+  "takeaway": "Size by risk, capped by cash. The signal gives only the direction.",
+  "quiz": {
+    "question": "ATR doubles while everything else stays the same. What happens to a risk-sized position?",
+    "options": [
+      "It doubles",
+      "It roughly halves",
+      "It stays the same"
+    ],
+    "answer": 1,
+    "explanation": "The risk per share doubles, so the same budget buys half as many shares."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

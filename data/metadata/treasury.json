@@ -1,0 +1,25 @@
+{
+  "instrument": "US Treasury par yield curve rates",
+  "provider": "US Department of the Treasury",
+  "symbol": "Daily Treasury Par Yield Curve (3 Mo, 2 Yr, 10 Yr, 30 Yr)",
+  "frequency": "daily (US bond market business days)",
+  "timezone": "America/New_York",
+  "currency": "percent per year",
+  "price_adjustment": "Not applicable (yields)",
+  "license": "US government data, public domain.",
+  "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+  "dataset": "treasury",
+  "columns": [
+    "date",
+    "us3m",
+    "us2y",
+    "us10y",
+    "us30y"
+  ],
+  "rows": 749,
+  "date_range": [
+    "2023-01-03",
+    "2025-12-31"
+  ],
+  "downloaded_at": "2026-12-31T15:07:03+00:00"
+}

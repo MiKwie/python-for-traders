@@ -1,0 +1,32 @@
+{
+  "day": 51,
+  "module": 6,
+  "title": "Matplotlib: your first chart",
+  "objective": "Draw a labelled chart and understand its parts.",
+  "concept": "**Matplotlib** is Python's classic plotting library. A chart has two parts:\n\n- **Figure** (`fig`): the whole canvas\n- **Axes** (`ax`): one plotting area with x and y\n\n```\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(9, 4))\nax.plot(close.index, close)\nax.set_title(\"AAPL\")\nax.set_ylabel(\"USD\")\n```\n\nAlways give the chart a title and units. A chart without them is a guess.\n\nIn this course charts appear automatically below the console. On your own computer, finish with `plt.show()`.",
+  "trading_example": "You read charts all day. Building one yourself means you control the data, the scale and the overlays, and you can produce the same chart for 50 markets in a loop.",
+  "challenge": "Create a chart of **gold** closes. Use the names `fig` and `ax`. Set the title to `Gold futures` and the y-label to `USD per ounce`.",
+  "hints": [
+    "`ax.plot(close.index, close)` draws the line.",
+    "Use `ax.set_title(\"...\")` and `ax.set_ylabel(\"...\")`."
+  ],
+  "solution_explanation": "Everything is drawn on `ax`. If you had several plotting areas, each would have its own title and labels.",
+  "takeaway": "Create `fig, ax`, draw on `ax`, and always label what you draw.",
+  "quiz": {
+    "question": "What is an Axes object in Matplotlib?",
+    "options": [
+      "The x-axis only",
+      "A list of prices",
+      "One plotting area with its own x and y"
+    ],
+    "answer": 2,
+    "explanation": "A figure can hold several Axes, each a separate chart."
+  },
+  "packages": [
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

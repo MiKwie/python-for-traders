@@ -1,0 +1,27 @@
+{
+  "day": 10,
+  "module": 1,
+  "title": "Review: a pre-trade check",
+  "objective": "Combine variables, functions, conditions and loops in one pre-trade tool.",
+  "concept": "You now have the core of the language:\n\n- **Variables** hold values; **f-strings** format them\n- **Comparisons** and **booleans** express rules\n- **if / elif / else** choose an action\n- **for** loops repeat\n- **Functions** package it all\n\nA useful habit: build in small steps. Calculate one value, print it, check it by hand, then move on.\n\nFunctions can call other functions, and `return` ends a function immediately. That lets you deal with bad cases first and keep the main logic unindented.",
+  "trading_example": "Before an order goes out, a risk system asks questions in order: is the stop valid, is the reward worth it, and is the size at least one unit? The first failure rejects the trade.",
+  "challenge": "Write `plan_trade(account, risk_fraction, entry, stop, target)`:\n\n- Return `\"INVALID STOP\"` when entry equals stop.\n- Return `\"POOR REWARD\"` when reward/risk is below 2.\n- Otherwise return the position size, rounded down.",
+  "hints": [
+    "Check `entry == stop` first. Otherwise you would divide by zero.",
+    "Calculate `risk = abs(entry - stop)` once and use it for both the ratio and the size."
+  ],
+  "solution_explanation": "Bad cases leave the function early, so the last line only runs for valid trades. Checking for zero risk first also prevents a ZeroDivisionError.",
+  "takeaway": "Reject bad inputs first. What remains is simple and safe.",
+  "quiz": {
+    "question": "Why check `entry == stop` before calculating reward/risk?",
+    "options": [
+      "Python requires if statements to come first",
+      "Dividing by a zero distance would raise an error",
+      "It makes the code run faster"
+    ],
+    "answer": 1,
+    "explanation": "Risk is the denominator. If it is zero, the division fails."
+  },
+  "packages": [],
+  "datasets": []
+}

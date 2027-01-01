@@ -1,0 +1,8 @@
+AAPL
+  Full period: 25.6%
+  Calmest 20 days: 9.5%
+  Wildest 20 days: 81.8% ending 2025-04-24
+BTCUSD
+  Full period: 46.6%
+  Calmest 20 days: 14.5%
+  Wildest 20 days: 88.8% ending 2024-03-22

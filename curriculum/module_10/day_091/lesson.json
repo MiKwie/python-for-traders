@@ -1,0 +1,32 @@
+{
+  "day": 91,
+  "module": 10,
+  "title": "Project 1: load historical data",
+  "objective": "Write the data loader for your research application.",
+  "concept": "For the next ten days you build **one application**, one part per day. Each part is a function that passes its result to the next:\n\nload → validate → indicators → strategy → signals → backtest → metrics → charts → report\n\nWrite everything above the line `# --- Try it ---` as reusable code. Whatever is below it is only a demonstration. On Day 100 you can download all your parts as a single script.\n\nFrom tomorrow, lessons import earlier parts from `research_kit`, a reference version of these functions. That way one mistake does not block the following days.",
+  "trading_example": "A loader promises something to the rest of the program: dates as index, in order, without duplicates, with a close column. If a file cannot keep that promise, stop **here**, with a clear message.",
+  "challenge": "Write `load_prices(path)`: read the CSV with dates as index, sort by date, and drop duplicate dates (keep the first). Raise a `ValueError` if there is no `close` column.",
+  "hints": [
+    "You did most of this on Days 27 and 30: `read_csv`, `sort_index`, `~df.index.duplicated()`.",
+    "Check with `if \"close\" not in df.columns:` and raise the error."
+  ],
+  "solution_explanation": "Every later step can now rely on the format. A missing column is reported right here, instead of as a puzzling KeyError three functions later.",
+  "takeaway": "A strict loader makes everything after it simpler.",
+  "quiz": {
+    "question": "Where should a missing column be reported?",
+    "options": [
+      "In the chart",
+      "In the loader, right away",
+      "In the final report"
+    ],
+    "answer": 1,
+    "explanation": "The closer the error is to its cause, the faster you find it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold"
+  ]
+}

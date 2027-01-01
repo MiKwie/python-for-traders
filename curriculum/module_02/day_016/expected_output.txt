@@ -1,0 +1,3 @@
+Last 3 highs: [237.86, 241.37, 236.16]
+Previous highs: [244.03, 240.07, 236.55, 237.86, 241.37]
+New high today: False

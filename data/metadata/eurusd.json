@@ -1,0 +1,22 @@
+{
+  "instrument": "EUR/USD ECB euro reference rate",
+  "provider": "European Central Bank (ECB Data Portal)",
+  "symbol": "EXR.D.USD.EUR.SP00.A",
+  "frequency": "daily (TARGET business days)",
+  "timezone": "Europe/Frankfurt",
+  "currency": "USD per 1 EUR",
+  "price_adjustment": "None. One reference rate per day (about 14:15 CET); no OHLC or volume.",
+  "license": "Free reuse with the source acknowledged as the ECB. Reference rate, not a tradable quote.",
+  "source_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A",
+  "dataset": "eurusd",
+  "columns": [
+    "date",
+    "close"
+  ],
+  "rows": 766,
+  "date_range": [
+    "2023-01-02",
+    "2025-12-31"
+  ],
+  "downloaded_at": "2026-12-31T15:06:31+00:00"
+}

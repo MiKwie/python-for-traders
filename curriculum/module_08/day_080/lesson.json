@@ -1,0 +1,33 @@
+{
+  "day": 80,
+  "module": 8,
+  "title": "Review: a complete backtest",
+  "objective": "Assemble timing, costs and metrics into one trustworthy function.",
+  "concept": "A complete backtest function brings Module 8 together:\n\n1. Delay the signal by one row\n2. Calculate gross returns\n3. Subtract costs on every change\n4. Compound to an equity curve\n5. Report several metrics, net of costs\n\nChecklist before you believe a result:\n\n- Is the signal shifted? Did it pass the truncation test?\n- Are costs included?\n- Is there a benchmark over the same dates?\n- Are there enough trades?\n- Was it tested out-of-sample?",
+  "trading_example": "Most ideas fail one of these points, and that is good news. Each one rejected on your computer is one that did not cost you money.",
+  "challenge": "Write `full_backtest(close, signal, bps=5)` that returns a dictionary with `total_return` (net), `max_drawdown` (net, negative or 0), `trades` (sum of turnover) and `costs` (sum of all costs as a fraction).",
+  "hints": [
+    "Store the costs in their own variable: `costs = turnover * bps / 10_000`.",
+    "Drawdown comes from the net equity: `equity / equity.cummax() - 1`."
+  ],
+  "solution_explanation": "The first row always has a return of 0 because the signal is shifted, so the equity starts at exactly 1. Reporting the costs separately shows how much of the edge you pay away.",
+  "takeaway": "Shift, charge, compound, compare. Then try to prove yourself wrong.",
+  "quiz": {
+    "question": "Which result deserves the most trust?",
+    "options": [
+      "A 300% return before costs",
+      "A modest net return, confirmed out-of-sample over many trades",
+      "The best of 200 tested settings"
+    ],
+    "answer": 1,
+    "explanation": "Costs, sample size and unseen data matter more than the size of the return."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold"
+  ]
+}

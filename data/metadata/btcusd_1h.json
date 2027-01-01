@@ -1,0 +1,26 @@
+{
+  "instrument": "Bitcoin / Tether (BTCUSDT), hourly, October 2025",
+  "provider": "Binance public data",
+  "symbol": "BTCUSDT",
+  "frequency": "hourly",
+  "timezone": "UTC",
+  "currency": "USDT per 1 BTC (USDT is not exactly 1 USD)",
+  "price_adjustment": "None",
+  "license": "Public historical archive; check Binance's terms before redistribution or commercial use.",
+  "source_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/",
+  "dataset": "btcusd_1h",
+  "columns": [
+    "open_time_ms",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "rows": 744,
+  "date_range": [
+    "2025-10-01",
+    "2025-10-31"
+  ],
+  "downloaded_at": "2026-12-31T15:07:00+00:00"
+}

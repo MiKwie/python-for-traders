@@ -1,0 +1,28 @@
+{
+  "day": 89,
+  "module": 9,
+  "title": "Project organization: from script to package",
+  "objective": "Split code into modules and give it a clean starting point.",
+  "concept": "When a file passes a few hundred lines, split it by **responsibility**:\n\n```\ntrading_project/\n    data.py          # loading and checking\n    indicators.py    # calculations\n    strategies.py    # signals\n    backtest.py      # simulation\n    main.py          # ties it together\n    tests/\n```\n\nEach file is a module, imported by name: `from indicators import sma`.\n\nCode meant to run only when a file is **started directly** goes under:\n\n```\nif __name__ == \"__main__\":\n    main()\n```\n\nWhen the file is imported, that part is skipped, so tests can import your functions without starting a backtest.\n\nDependencies point in **one direction**: `main` knows everything, `indicators` knows nothing about `main`.",
+  "trading_example": "If data access lives in one module, switching provider means changing one file. If it is spread over ten scripts, you will miss one.",
+  "challenge": "Create a module file `metrics.py` that contains the function `win_rate(pnls)`: the share of values above 0, or 0.0 for an empty list. Then import it and store `result = win_rate([5, -2, 3, -1])`.",
+  "hints": [
+    "Write the function between the triple quotes. Indentation counts there too.",
+    "Handle the empty list first, then count winners in a loop and divide by `len(pnls)`."
+  ],
+  "solution_explanation": "Normally you create modules in your editor. Here the script writes the file, because the browser has no file manager. The import works exactly the same way.",
+  "takeaway": "One responsibility per module, dependencies in one direction, `main` on top.",
+  "quiz": {
+    "question": "What does `if __name__ == \"__main__\":` do?",
+    "options": [
+      "Marks the most important function",
+      "Runs the block only when the file is started directly",
+      "Makes the file run faster"
+    ],
+    "answer": 1,
+    "explanation": "When imported, `__name__` is the module's name, so the block is skipped."
+  },
+  "packages": [],
+  "datasets": [],
+  "local_exercise": "Create this structure on your own computer and run `python main.py`:\n\n```\ntrading_project/\n    indicators.py\n    main.py\n```\n\n`indicators.py`:\n\n```\ndef sma(values, n):\n    return sum(values[-n:]) / n\n```\n\n`main.py`:\n\n```\nfrom indicators import sma\n\nif __name__ == \"__main__\":\n    print(sma([1.0, 2.0, 3.0, 4.0], 2))\n```"
+}

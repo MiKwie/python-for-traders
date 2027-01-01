@@ -1,0 +1,32 @@
+{
+  "day": 75,
+  "module": 8,
+  "title": "Slippage: the price you actually get",
+  "objective": "Model worse fills that grow with volatility and order size.",
+  "concept": "**Slippage** is the difference between the price you expected and the price you got. Three simple models:\n\n- **Fixed**: a constant number of basis points\n- **Volatility-based**: a fraction of the daily range or the ATR\n- **Size-based**: grows with your share of the day's volume\n\nA widely used rule for size is the **square-root model**:\n\n```\nimpact = k * daily_vol * sqrt(order / daily_volume)\n```\n\nSlippage always works **against** you: buys fill higher, sells fill lower. In code: `fill = price * (1 + side * slippage)` with side +1 for a buy and -1 for a sell.",
+  "trading_example": "Slippage is worst exactly when you need the market most, during fast moves through stop levels. Backtests with fixed slippage understate losses on those days. The constant k is often near 1, but measure it from your own fills if you can.",
+  "challenge": "Write `fill_price(side, price, daily_vol, order, volume, k=1.0)`. `side` is `\"BUY\"` or `\"SELL\"`. Use the square-root model. If `order` is larger than 10% of `volume`, return `None` to tell the caller it is too large.",
+  "hints": [
+    "Check `order > 0.10 * volume` first and return `None`.",
+    "`impact = k * daily_vol * math.sqrt(order / volume)`. Add it for a buy, subtract it for a sell."
+  ],
+  "solution_explanation": "Trading 1% of the volume at 2% daily volatility costs about 20 bp. Because of the square root, four times the order size only doubles the impact in percent.",
+  "takeaway": "Slippage always goes against you, and grows with volatility and size.",
+  "quiz": {
+    "question": "In the square-root model, what happens to the impact in percent when the order is four times larger?",
+    "options": [
+      "It becomes four times larger",
+      "It doubles",
+      "It stays the same"
+    ],
+    "answer": 1,
+    "explanation": "The square root of 4 is 2. The cost in dollars grows eightfold, though."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

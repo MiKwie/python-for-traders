@@ -1,0 +1,31 @@
+{
+  "day": 96,
+  "module": 10,
+  "title": "Project 6: run the backtest",
+  "objective": "Build the backtest engine for your application.",
+  "concept": "The engine takes any table with `close` and `signal` and adds the results:\n\n- `position`: yesterday's signal\n- `returns`: market return\n- `cost`: turnover times rate\n- `net`: strategy return after costs\n- `equity`: growth of 1\n- `hold`: growth of 1 for buy and hold\n\nBecause it depends only on the `signal` column, it works with every strategy you will ever write.\n\nCheck with an **invariant**, something that must always hold. If the signal is always 1 and the costs are 0, the strategy must match buy and hold exactly.",
+  "trading_example": "Assumptions in this engine: execution at the same close that produced the signal, no interest on cash, no dividends, and costs in proportion to turnover. State them in the report. Every reader will ask.",
+  "challenge": "Write `run_backtest(signals, config)` that returns a copy with the six columns from the explanation, in that order. Use `config.cost_bps`. There must be no NaN in the new columns.",
+  "hints": [
+    "`out[\"position\"] = out[\"signal\"].shift(1).fillna(0)`",
+    "Turnover is `out[\"position\"].diff().abs().fillna(0)`. Then `net` is position times returns, minus cost."
+  ],
+  "solution_explanation": "All intermediate steps stay in the table. When a number looks odd, you can follow it from the signal to the equity, day by day.",
+  "takeaway": "An engine that depends only on `signal` can test any idea.",
+  "quiz": {
+    "question": "Which check would reveal a missing one-day delay?",
+    "options": [
+      "The always-long invariant alone",
+      "A larger dataset",
+      "The truncation test applied to positions and returns, plus checking rows by hand"
+    ],
+    "answer": 2,
+    "explanation": "With an always-long signal the delay makes almost no difference, so that check alone cannot reveal it. Examine single rows around a trade as well."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "day": 27,
+  "module": 3,
+  "title": "pandas: tables for market data",
+  "objective": "Load a price file with pandas and inspect it.",
+  "concept": "**pandas** is Python's standard library for tables. One line replaces the CSV loop:\n\n```\nimport pandas as pd\ndf = pd.read_csv(\"data/aapl.csv\", parse_dates=[\"date\"], index_col=\"date\")\n```\n\n- `parse_dates` converts text to dates.\n- `index_col` uses a column as the row label, called the **index**.\n\nThe result is a **DataFrame**, usually named `df`. Inspect it with:\n\n- `df.head(3)`, `df.tail(3)`: first and last rows\n- `df.shape`: (rows, columns)\n- `df[\"close\"]`: one column, called a **Series**\n\nA Series has methods such as `.mean()`, `.max()` and `.iloc[-1]` (last value by position).",
+  "trading_example": "Day 22 needed a loop and manual conversion. pandas reads the same genuine file, converts the numbers and labels each row with its date.",
+  "challenge": "Load the file into `df` with the date as index. Store the highest **high** in `top`, the lowest **low** in `bottom`, and the number of rows in `days`.",
+  "hints": [
+    "Use `pd.read_csv(\"data/aapl.csv\", parse_dates=[\"date\"], index_col=\"date\")`.",
+    "`df[\"high\"].max()`, `df[\"low\"].min()` and `len(df)`."
+  ],
+  "solution_explanation": "Selecting a column gives a Series, and each Series method summarises the whole column at once. No loop is needed.",
+  "takeaway": "`pd.read_csv` turns a price file into a table with dates as row labels.",
+  "quiz": {
+    "question": "What does `df[\"close\"]` return?",
+    "options": [
+      "A Series holding one column",
+      "A list of column names",
+      "A single price"
+    ],
+    "answer": 0,
+    "explanation": "One column of a DataFrame is a Series, with its own methods."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

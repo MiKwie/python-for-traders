@@ -1,0 +1,30 @@
+{
+  "day": 23,
+  "module": 3,
+  "title": "JSON: structured metadata",
+  "objective": "Read and write JSON, the format used by most APIs and config files.",
+  "concept": "**JSON** is text that looks like Python dictionaries and lists. The `json` module converts between the two:\n\n- `json.load(file)`: file to Python\n- `json.loads(text)`: string to Python\n- `json.dump(data, file, indent=2)`: Python to file\n- `json.dumps(data)`: Python to string\n\nThe versions ending in **s** work with **s**trings.\n\nJSON writes `true`, `false` and `null` where Python uses `True`, `False` and `None`. Numbers keep their type, unlike in CSV.",
+  "trading_example": "Prices without context are dangerous. Are they adjusted for splits? In which time zone? Every dataset in this course has a JSON metadata file that answers those questions.",
+  "challenge": "Write `describe(path)` that loads a metadata file and returns text in the form `\"SYMBOL: N rows\"`, for example `\"AAPL: 752 rows\"`. Use the `symbol` and `rows` fields.",
+  "hints": [
+    "Open the file with `with`, then use `json.load(file)` to get a dictionary.",
+    "Return an f-string built from `info[\"symbol\"]` and `info[\"rows\"]`."
+  ],
+  "solution_explanation": "`json.load` returns an ordinary dictionary, so everything from Day 13 applies.",
+  "takeaway": "JSON becomes dictionaries and lists. Always read the metadata before trusting prices.",
+  "quiz": {
+    "question": "Which function turns a JSON **string** into Python data?",
+    "options": [
+      "json.loads",
+      "json.load",
+      "json.dump"
+    ],
+    "answer": 0,
+    "explanation": "The trailing \"s\" stands for string. `json.load` reads from a file."
+  },
+  "packages": [],
+  "datasets": [
+    "aapl",
+    "eurusd"
+  ]
+}

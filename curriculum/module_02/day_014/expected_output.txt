@@ -1,0 +1,4 @@
+Unique symbols: ['AAPL', 'GOLD', 'NVDA']
+Traded and watched: ['AAPL', 'GOLD']
+Watched, not traded: ['BTCUSD', 'MSFT']
+Traded off-list: ['NVDA']

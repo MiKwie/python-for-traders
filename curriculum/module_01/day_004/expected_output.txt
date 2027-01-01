@@ -1,0 +1,3 @@
+Risk budget: 500.00 USD
+Risk per share: 1.875 USD
+Shares: 266

@@ -1,0 +1,3 @@
+2024-12-24: close 258.20, volume 23m, impact 8.2 bp, buy fill 258.41
+2025-04-08: close 172.42, volume 121m, impact 12.8 bp, buy fill 172.64
+2025-08-15: close 231.59, volume 56m, impact 11.1 bp, buy fill 231.85

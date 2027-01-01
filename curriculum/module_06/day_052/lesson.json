@@ -1,0 +1,32 @@
+{
+  "day": 52,
+  "module": 6,
+  "title": "Plotly: interactive charts",
+  "objective": "Create a chart you can zoom, pan and hover over.",
+  "concept": "**Plotly** makes interactive charts for the browser:\n\n```\nimport plotly.graph_objects as go\nfig = go.Figure()\nfig.add_trace(go.Scatter(x=close.index, y=close, name=\"BTC\"))\nfig.update_layout(title=\"BTC\", yaxis_title=\"USDT\")\n```\n\n- A **trace** is one data series: a line, bars or candles.\n- `go.Scatter` draws lines as well as points.\n- `update_layout` changes titles, size and axes.\n\nIn this course any Plotly figure stored in a variable is displayed. On your own computer, call `fig.show()`.\n\nUse Matplotlib for static reports and Plotly for exploring.",
+  "trading_example": "Hover to read an exact price. Drag to zoom into a crash. Double-click to reset. With three years of daily bars, that beats squinting at a static image.",
+  "challenge": "Build `fig` with **two** traces: the BTC close named `Close` and its 50-day SMA named `SMA 50`. Make the y-axis logarithmic with `yaxis_type=\"log\"`.",
+  "hints": [
+    "Call `fig.add_trace(go.Scatter(...))` once for each line, with a different `name`.",
+    "`fig.update_layout(yaxis_type=\"log\")`"
+  ],
+  "solution_explanation": "On a log scale, equal distances are equal **percentage** moves. That is the honest way to view an asset that has multiplied in price.",
+  "takeaway": "Add one trace per series, then style the layout.",
+  "quiz": {
+    "question": "What does a logarithmic price axis show?",
+    "options": [
+      "Equal percentage moves as equal distances",
+      "Equal dollar moves as equal distances",
+      "Only positive returns"
+    ],
+    "answer": 0,
+    "explanation": "A move from 100 to 200 looks the same as a move from 1,000 to 2,000."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "btcusd"
+  ]
+}

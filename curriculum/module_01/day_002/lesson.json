@@ -1,0 +1,27 @@
+{
+  "day": 2,
+  "module": 1,
+  "title": "Numbers: integers and floats",
+  "objective": "Tell whole numbers from decimals and round results for display.",
+  "concept": "Python has two everyday number types:\n\n- `int`: whole numbers, such as `100` shares\n- `float`: decimal numbers, such as `1.0850`\n\n`type(x)` tells you which one you have. `round(x, 2)` rounds to 2 decimals.\n\nLarge numbers can use underscores for readability: `1_000_000` is one million.\n\nFloats are stored in binary, so tiny errors appear: `0.1 + 0.2` gives `0.30000000000000004`. That is normal. Round when you **display** a number, not in the middle of a calculation.",
+  "trading_example": "EUR/USD is quoted to 4 or 5 decimals and one pip is 0.0001. Position size is a whole number of units. A pip calculation mixes both types, and Python returns a float.",
+  "challenge": "One pip on EUR/USD is worth `units * pip_size` US dollars. For a 25,000 unit position, calculate `pip_value`. Then calculate `pnl` for a gain of 42 pips, rounded to 2 decimals.",
+  "hints": [
+    "`pip_value` is one multiplication.",
+    "Multiply `pip_value` by `pips_gained`, then wrap it: `round(..., 2)`."
+  ],
+  "solution_explanation": "Each pip is worth 2.50 USD at this size, so 42 pips earn 105.0 USD. Rounding happens once, at the end.",
+  "takeaway": "Use `int` for counts, `float` for prices, and round only for display.",
+  "quiz": {
+    "question": "Why might Python show 41.99999999999982 instead of 42?",
+    "options": [
+      "The price feed is wrong",
+      "Python cannot divide decimals",
+      "Floats are stored in binary with tiny rounding errors"
+    ],
+    "answer": 2,
+    "explanation": "Most decimal fractions have no exact binary form. The error is far below a tick, so round when displaying."
+  },
+  "packages": [],
+  "datasets": []
+}

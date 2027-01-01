@@ -1,0 +1,34 @@
+{
+  "day": 77,
+  "module": 8,
+  "title": "Sharpe ratio: return per unit of risk",
+  "objective": "Calculate the Sharpe ratio properly and know its uncertainty.",
+  "concept": "The **Sharpe ratio** is the average excess return divided by its standard deviation, annualised:\n\n```\nexcess = returns - risk_free / 252\nsharpe = excess.mean() / excess.std() * np.sqrt(252)\n```\n\nAlways subtract the **risk-free rate**. With T-bills at 5%, a strategy earning 5% has a Sharpe of 0.\n\nA Sharpe ratio is only an **estimate**. Its standard error is roughly `sqrt(1 / years)`. With 3 years of data that is about 0.58, so a measured Sharpe of 1.0 could easily be 0 or 2 in truth.",
+  "trading_example": "Rough guide for daily strategies after costs: below 0.5 is weak, around 1 is good, and above 2 deserves suspicion. The Sharpe ratio also treats upside and downside equally and does not see tail risk, so never use it alone.",
+  "challenge": "Write `sharpe_ratio(returns, risk_free=0.0, periods=252)`. `risk_free` is an annual rate. Return `0.0` if the standard deviation is 0.",
+  "hints": [
+    "Subtract `risk_free / periods` from every return first.",
+    "Store `excess.std()`, check whether it is 0, then divide and multiply by `np.sqrt(periods)`."
+  ],
+  "solution_explanation": "A strategy that never trades has a standard deviation of 0, and the check prevents a meaningless division. Four returns give an absurdly high Sharpe ratio, which shows how little small samples mean.",
+  "takeaway": "Sharpe is an estimate with wide error bars, especially over a few years.",
+  "quiz": {
+    "question": "A 3-year backtest shows a Sharpe ratio of 0.8. How certain is that figure?",
+    "options": [
+      "Quite uncertain, the true value could be near zero",
+      "Very certain, 750 days is plenty",
+      "Certain to one decimal place"
+    ],
+    "answer": 0,
+    "explanation": "The standard error is about 0.58 over 3 years, so two standard errors cover a range from below 0 to about 2."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "treasury"
+  ]
+}

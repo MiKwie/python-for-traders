@@ -1,0 +1,32 @@
+{
+  "day": 33,
+  "module": 4,
+  "title": "Returns: simple and log",
+  "objective": "Calculate simple and log returns, and know when to use each.",
+  "concept": "The **simple return** is the percentage change. pandas has it built in:\n\n```\nreturns = df[\"close\"].pct_change()\n```\n\nThe **log return** is `np.log(price / previous_price)`.\n\n- Simple returns add up **across assets**: a portfolio return is the weighted sum.\n- Log returns add up **across time**: the weekly log return is the sum of the daily ones.\n\nFor small moves they are almost equal. For large ones they differ: +10% simple is +9.53% log.\n\nThe first row is always NaN, because there is no previous price.",
+  "trading_example": "A trade's P&L comes from simple returns. Use them for backtests. Researchers often prefer log returns for statistics over time. Mixing them up is a common source of small, stubborn errors.",
+  "challenge": "Write `portfolio_return(prices, weights)`. `prices` is a DataFrame with one column per asset and `weights` is a dictionary by column name. Return a Series with the daily **simple** portfolio returns, without the first NaN row.",
+  "hints": [
+    "`prices.pct_change().dropna()` gives returns for every column.",
+    "Start with `total = 0` and loop over `weights.items()`, adding `returns[name] * weight`."
+  ],
+  "solution_explanation": "Each asset contributes its return times its weight. This works because simple returns add across assets. It also assumes that the weights are reset every day.",
+  "takeaway": "Simple returns add across assets. Log returns add across time.",
+  "quiz": {
+    "question": "Which returns do you use for the P&L of a portfolio?",
+    "options": [
+      "Log returns",
+      "Either, they are identical",
+      "Simple returns"
+    ],
+    "answer": 2,
+    "explanation": "Only simple returns combine linearly across positions."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

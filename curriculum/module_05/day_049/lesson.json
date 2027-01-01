@@ -1,0 +1,32 @@
+{
+  "day": 49,
+  "module": 5,
+  "title": "Signals: from indicator to decision",
+  "objective": "Convert indicator values into clean entry and exit signals.",
+  "concept": "A **state** says what is true now: \"fast is above slow\". An **event** says that something just changed: \"fast crossed above slow today\".\n\n```\nstate = fast > slow\nevent = state & ~state.shift(1, fill_value=False)\n```\n\n`~` means \"not\". `fill_value=False` says the state before the first row was False.\n\nTurn states into numbers with `np.where(condition, 1, 0)`, or `state.astype(int)`, which converts True to 1 and False to 0.\n\nA signal at today's **close** can be traded tomorrow at the earliest. Module 8 enforces this with a shift.",
+  "trading_example": "Mixing up states and events is a classic bug. If you \"buy\" every day the fast average is above the slow one, you place hundreds of orders instead of a few.",
+  "challenge": "Write `crossed_below(series, level)`. It returns True only on days when the series moves from **at or above** `level` to **below** it. The first row is always False.",
+  "hints": [
+    "Today must satisfy `series < level`.",
+    "Yesterday must satisfy `series.shift(1) >= level`. On the first row this compares with NaN, which gives False."
+  ],
+  "solution_explanation": "Both conditions compare whole columns, and `&` combines them row by row. The value 28 is below 30 but is not a new cross, because 29 was already below.",
+  "takeaway": "Decide whether you need a state or an event, then code exactly that.",
+  "quiz": {
+    "question": "Which one should trigger a single buy order?",
+    "options": [
+      "The state: every day above",
+      "Neither",
+      "The event: the day of the cross"
+    ],
+    "answer": 2,
+    "explanation": "The state is True for as long as the condition holds, so it would trigger repeatedly."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

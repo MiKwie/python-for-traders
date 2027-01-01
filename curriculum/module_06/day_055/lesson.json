@@ -1,0 +1,33 @@
+{
+  "day": 55,
+  "module": 6,
+  "title": "Volume charts: price and activity together",
+  "objective": "Stack a price panel over a volume panel with a shared time axis.",
+  "concept": "`plt.subplots` can create several panels at once:\n\n```\nfig, (top, bottom) = plt.subplots(\n    2, 1, sharex=True, height_ratios=[3, 1]\n)\n```\n\n- `2, 1` means two rows and one column.\n- `sharex=True` lines up the dates.\n- `height_ratios` gives price more space than volume.\n\n`ax.bar(x, height, color=...)` draws bars. The colour can be an array with one colour per bar, which `np.where` creates easily.",
+  "trading_example": "By convention, a volume bar is green when the close is above the open. Volume shows participation: a breakout on twice the normal volume has more behind it than one on a quiet holiday.",
+  "challenge": "Write `volume_colors(df)`. Return an array: `\"green\"` when the close is **above the previous close**, `\"red\"` when it is below, and `\"gray\"` when unchanged or when there is no previous close.",
+  "hints": [
+    "Calculate `change = df[\"close\"].diff()`.",
+    "Use `np.select([change > 0, change < 0], [\"green\", \"red\"], default=\"gray\")`."
+  ],
+  "solution_explanation": "The first change is NaN. Both comparisons are False, so it falls through to gray without special handling.",
+  "takeaway": "Panels with a shared x-axis keep price and volume lined up.",
+  "quiz": {
+    "question": "What does `sharex=True` do?",
+    "options": [
+      "Copies the data to both panels",
+      "Links the time axis of the panels",
+      "Makes the panels the same height"
+    ],
+    "answer": 1,
+    "explanation": "The dates line up, and zooming one panel zooms the other."
+  },
+  "packages": [
+    "numpy",
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

@@ -1,0 +1,4 @@
+Latest RSI: 45.6
+Days above 70: 94
+Days below 30: 18
+Lowest: 20.0 on 2025-04-08

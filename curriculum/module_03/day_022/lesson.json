@@ -1,0 +1,29 @@
+{
+  "day": 22,
+  "module": 3,
+  "title": "CSV: rows and columns",
+  "objective": "Read a CSV file into named fields and convert text to numbers.",
+  "concept": "**CSV** means comma-separated values: one row per line, one value per column.\n\nThe `csv` module splits the rows for you. `DictReader` uses the header as keys:\n\n```\nimport csv\nwith open(\"data/aapl.csv\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"date\"], row[\"close\"])\n```\n\nEverything in a CSV is **text**. `\"238.03\" * 2` gives `\"238.03238.03\"`, not a price. Convert with `float(...)` or `int(...)` before calculating.",
+  "trading_example": "Each row of the file is one daily bar with open, high, low, close and volume. After converting to numbers you can ask real questions, such as which day had the largest range.",
+  "challenge": "Write `load_closes(path)` that returns a list of all closing prices as floats, in file order.",
+  "hints": [
+    "Open the file with `with`, then loop over `csv.DictReader(file)`.",
+    "Append `float(row[\"close\"])`."
+  ],
+  "solution_explanation": "Converting to float while loading means the rest of your program only ever sees numbers.",
+  "takeaway": "CSV values are text until you convert them.",
+  "quiz": {
+    "question": "A CSV field contains 101.5. What type does DictReader give you?",
+    "options": [
+      "float",
+      "int",
+      "str"
+    ],
+    "answer": 2,
+    "explanation": "CSV files store only text. You decide how to convert each column."
+  },
+  "packages": [],
+  "datasets": [
+    "aapl"
+  ]
+}

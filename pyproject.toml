@@ -1,0 +1,10 @@
+[project]
+name = "python-for-traders"
+version = "1.0.0"
+description = "100 Days of Python for Traders: an interactive, offline-capable course"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not browser'"
+markers = ["browser: runs all lessons in a real browser through Pyodide (slow)"]

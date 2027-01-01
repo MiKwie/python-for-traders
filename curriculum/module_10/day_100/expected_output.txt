@@ -1,0 +1,6 @@
+aapl   out-of-sample Sharpe: strategy 0.32, hold 0.41
+       max drawdown: strategy -22.4%, hold -31.1%
+sp500  out-of-sample Sharpe: strategy 0.91, hold 0.91
+       max drawdown: strategy -9.0%, hold -18.9%
+gold   out-of-sample Sharpe: strategy 2.12, hold 2.49
+       max drawdown: strategy -9.2%, hold -9.2%

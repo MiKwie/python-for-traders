@@ -1,0 +1,31 @@
+{
+  "day": 32,
+  "module": 4,
+  "title": "pandas operations: shift, sort, group",
+  "objective": "Compare rows with earlier rows and summarise by period.",
+  "concept": "Four operations do most of the work in market analysis:\n\n- `s.shift(1)`: move values down one row, so each row sees **yesterday's** value\n- `s.diff()`: the change from the previous row\n- `df.sort_values(\"volume\", ascending=False)`: order rows by a column\n- `df.groupby(key)[\"close\"].mean()`: calculate per group\n\nThe group key can come from the index: `df.index.year`, `df.index.month`, `df.index.dayofweek`.\n\n`shift(1)` looks back, and that is safe. `shift(-1)` looks **forward**. In a trading signal that is cheating.",
+  "trading_example": "The overnight gap is today's open against yesterday's close. `shift(1)` lines the two up on the same row. Grouping by year then shows how the typical volume changed.",
+  "challenge": "Create `df[\"change\"]`, the close minus the previous close. Then create `by_weekday`, the **average** change for each day of the week (0 = Monday).",
+  "hints": [
+    "`df[\"close\"].diff()` is the same as close minus `shift(1)`.",
+    "Group with `df.groupby(df.index.dayofweek)[\"change\"]`, then call `.mean()`."
+  ],
+  "solution_explanation": "The result has one row per weekday. Be careful with conclusions: about 150 observations per weekday is a small sample, so these differences are probably noise.",
+  "takeaway": "`shift(1)` brings yesterday onto today's row, and `groupby` summarises by period.",
+  "quiz": {
+    "question": "In a trading signal, what does `close.shift(-1)` use?",
+    "options": [
+      "Tomorrow's close, which is look-ahead bias",
+      "Yesterday's close",
+      "Today's close with the sign flipped"
+    ],
+    "answer": 0,
+    "explanation": "A negative shift pulls future values back to today."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

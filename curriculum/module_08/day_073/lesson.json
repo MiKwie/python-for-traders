@@ -1,0 +1,32 @@
+{
+  "day": 73,
+  "module": 8,
+  "title": "Position shifting: when do you really trade?",
+  "objective": "Compare execution assumptions and measure how much they matter.",
+  "concept": "A signal at the close of day t can be executed at:\n\n- **The same close (t)**: position earns close-to-close from t. Optimistic.\n- **The next open (t + 1)**: realistic for most traders.\n- **The next close (t + 1)**: conservative, `signal.shift(2)`.\n\nFor next-open execution, split each day into two parts:\n\n```\novernight = open / close.shift(1) - 1\nintraday = close / open - 1\n```\n\nAfter a signal at close t, you trade at open t + 1. You first earn that day's **intraday** part, and later overnight parts belong to the position held into the night.",
+  "trading_example": "If a strategy only works with same-close execution, its edge lies in a few minutes you cannot trade. Delaying by a day is a simple stress test: a robust strategy gets a little worse, a fragile one collapses.",
+  "challenge": "Write `delay_test(close, signal, delays)` that returns a dictionary: for each delay in the list, the total return when the signal is shifted by that many rows.",
+  "hints": [
+    "Calculate `returns = close.pct_change().fillna(0)` once.",
+    "For each delay: `position = signal.shift(delay).fillna(0)`, then `(1 + position * returns).prod() - 1`."
+  ],
+  "solution_explanation": "One extra day turns a 21% gain into a 1% loss in this small example. On real data, a drop like that would be a warning sign.",
+  "takeaway": "Test one day of extra delay. A real edge should survive it.",
+  "quiz": {
+    "question": "A strategy loses all of its profit when delayed by one day. What does that suggest?",
+    "options": [
+      "The strategy is robust",
+      "The edge depends on execution you may not achieve",
+      "The data is wrong"
+    ],
+    "answer": 1,
+    "explanation": "Such results call for more precise data and a realistic execution model before you risk money."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "btcusd"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "day": 43,
+  "module": 5,
+  "title": "EMA: weight recent prices more",
+  "objective": "Calculate an exponential moving average and see how it differs from an SMA.",
+  "concept": "An **exponential moving average** gives recent prices more weight:\n\n```\nEMA today = alpha * price + (1 - alpha) * EMA yesterday\nalpha = 2 / (span + 1)\n```\n\nIn pandas:\n\n```\nclose.ewm(span=20, adjust=False).mean()\n```\n\n`adjust=False` gives the recursive formula above, which most charting platforms use. With `adjust=True`, the pandas default, early values differ.\n\nAn EMA has a value from the first row, but those values depend heavily on the starting point. Ignore roughly the first `span` rows. Passing `min_periods=span` blanks the first `span - 1`.",
+  "trading_example": "After a shock, an EMA turns sooner than an SMA of the same length. It also gives more false turns. MACD is simply the 12-day EMA minus the 26-day EMA.",
+  "challenge": "Write `ema_list(prices, span)` **with a loop**, using the formula. It takes a list, starts with the first price, and returns a list of the same length. Then you will know what `ewm` does.",
+  "hints": [
+    "Loop over `prices[1:]`. Yesterday's EMA is `result[-1]`.",
+    "Append `alpha * price + (1 - alpha) * result[-1]`."
+  ],
+  "solution_explanation": "Each value depends on the previous EMA, so every past price still has some influence, fading as time passes. This gives the same result as `ewm(span=..., adjust=False)`.",
+  "takeaway": "An EMA reacts faster than an SMA. Use `adjust=False` to match charting platforms.",
+  "quiz": {
+    "question": "What is alpha for a 9-period EMA?",
+    "options": [
+      "0.2",
+      "0.9",
+      "0.11"
+    ],
+    "answer": 0,
+    "explanation": "2 divided by (9 + 1) is 0.2, so today's price gets 20% of the weight."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

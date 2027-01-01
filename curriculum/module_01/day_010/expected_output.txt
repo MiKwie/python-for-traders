@@ -1,0 +1,6 @@
+REJECT: no stop distance
+REJECT: reward too small
+ACCEPT
+104 REJECT: reward too small
+108 ACCEPT
+112 ACCEPT

@@ -1,0 +1,26 @@
+{
+  "instrument": "Bitcoin / Tether (BTCUSDT), used as a BTC/USD proxy",
+  "provider": "Binance public data",
+  "symbol": "BTCUSDT",
+  "frequency": "daily (7 days a week)",
+  "timezone": "UTC",
+  "currency": "USDT per 1 BTC (USDT is not exactly 1 USD)",
+  "price_adjustment": "None",
+  "license": "Public historical archive; check Binance's terms before redistribution or commercial use.",
+  "source_url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/",
+  "dataset": "btcusd",
+  "columns": [
+    "date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "rows": 1096,
+  "date_range": [
+    "2023-01-01",
+    "2025-12-31"
+  ],
+  "downloaded_at": "2026-12-31T15:06:59+00:00"
+}

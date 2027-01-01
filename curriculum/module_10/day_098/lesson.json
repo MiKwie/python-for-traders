@@ -1,0 +1,32 @@
+{
+  "day": 98,
+  "module": 10,
+  "title": "Project 8: visualize the results",
+  "objective": "Create the main chart for your research report.",
+  "concept": "One chart should answer the two most important questions: how did it grow, and how much did it hurt?\n\n- **Top**: equity of the strategy and buy and hold\n- **Bottom**: drawdown of the strategy\n\nYou know `make_subplots` from Day 56. Put the chart in a function that takes the backtest table and returns the figure.\n\nBecause the calculation is finished, the function only **draws**. If the chart and the metrics disagree, you know where to look.",
+  "trading_example": "Mark the out-of-sample period in the chart with `fig.add_vline(x=date)`. Readers can then see at once whether the strategy behaved differently after the parameters were fixed.",
+  "challenge": "Write `plot_backtest(result, title)` that returns a Plotly figure with two rows: traces named `Strategy` and `Buy and hold` in row 1 (columns `equity` and `hold`), and `Drawdown` of the strategy in row 2. Set the title.",
+  "hints": [
+    "Pattern: `fig.add_trace(go.Scatter(x=result.index, y=result[\"equity\"], name=\"Strategy\"), row=1, col=1)`.",
+    "Drawdown is `result[\"equity\"] / result[\"equity\"].cummax() - 1`. It goes in `row=2`."
+  ],
+  "solution_explanation": "The benchmark is gray and the strategy stands out in colour. Formatting the lower axis in percent means nobody has to convert the numbers.",
+  "takeaway": "Growth above, pain below, benchmark in gray.",
+  "quiz": {
+    "question": "Why should the chart function not calculate the backtest itself?",
+    "options": [
+      "Because Plotly cannot calculate",
+      "So chart and metrics are based on the same results",
+      "To make the chart smaller"
+    ],
+    "answer": 1,
+    "explanation": "Two separate calculations will sooner or later produce two different answers."
+  },
+  "packages": [
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

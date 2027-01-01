@@ -1,0 +1,27 @@
+{
+  "day": 17,
+  "module": 2,
+  "title": "Looping over a trade journal",
+  "objective": "Loop over lists and dictionaries to calculate trade statistics.",
+  "concept": "A `for` loop can walk directly through a collection:\n\n```\nfor pnl in pnls:\n    total += pnl\n```\n\nFor a dictionary, `.items()` gives each key and value as a pair:\n\n```\nfor symbol, size in holdings.items():\n```\n\nA **list of dictionaries** is a common shape for records: each dictionary is one row, and each key is a column.\n\n`enumerate(items, start=1)` adds a counter: `for number, trade in enumerate(trades, start=1):`",
+  "trading_example": "A trade journal is a list of dictionaries. One pass through it can count winners, add up profit and group P&L by symbol. The trades here are illustrative.",
+  "challenge": "Loop over `journal` to calculate `win_rate` (winners divided by all trades) and `profit_factor` (gross profit divided by gross loss, with the loss as a positive number).",
+  "hints": [
+    "Inside the loop, test `if trade[\"pnl\"] > 0:`. Update `wins` and `gross_profit` there.",
+    "In the `else`, subtract the negative P&L: `gross_loss -= trade[\"pnl\"]`."
+  ],
+  "solution_explanation": "One pass collects everything. Three of five trades won, and 900 of profit against 240 of loss gives a profit factor of 3.75.",
+  "takeaway": "Start counters at zero, loop once, and calculate the ratios afterwards.",
+  "quiz": {
+    "question": "What does `.items()` give you when looping over a dictionary?",
+    "options": [
+      "Only the values",
+      "Each key together with its value",
+      "Only the keys, sorted"
+    ],
+    "answer": 1,
+    "explanation": "`for key, value in d.items():` unpacks each pair."
+  },
+  "packages": [],
+  "datasets": []
+}

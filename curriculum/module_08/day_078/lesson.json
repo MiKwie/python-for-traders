@@ -1,0 +1,33 @@
+{
+  "day": 78,
+  "module": 8,
+  "title": "Maximum drawdown and the Calmar ratio",
+  "objective": "Compare strategies by the pain they cause.",
+  "concept": "You know drawdown from Day 38. For a strategy, calculate it on the **equity curve**, starting from the initial capital:\n\n```\nequity = (1 + returns).cumprod()\npeak = equity.cummax().clip(lower=1)\nmax_dd = (equity / peak - 1).min()\n```\n\n`clip(lower=1)` makes the starting capital count as the first peak. Without it, a loss on the very first day would be missed.\n\nThe **Calmar ratio** divides annual growth by the size of the maximum drawdown: `cagr / abs(max_dd)`.\n\nThe maximum drawdown comes from a single event, and it can only grow with more data. Plan for a future drawdown **worse** than the one in your backtest.",
+  "trading_example": "A common rule of thumb is to size a strategy so that 1.5 to 2 times the historical maximum drawdown would still be acceptable to you.",
+  "challenge": "Write `size_for_drawdown(returns, limit)`. Return the position multiplier that would bring the historical maximum drawdown to about `limit` (positive, such as 0.10), using simple proportional scaling. Never return more than 1.0. Return 1.0 when there was no drawdown.",
+  "hints": [
+    "Calculate `max_dd` as in the example, starting from a peak of at least 1.",
+    "If `max_dd == 0`, return 1.0. Otherwise return `min(1.0, limit / abs(max_dd))`."
+  ],
+  "solution_explanation": "A 20% drawdown with a 10% limit suggests half size. Scaling is only approximately proportional because of compounding, but it is a good first estimate.",
+  "takeaway": "Expect a worse drawdown than your backtest shows, and size for it.",
+  "quiz": {
+    "question": "Why does maximum drawdown tend to get larger with a longer history?",
+    "options": [
+      "Returns fall over time",
+      "Because of rounding",
+      "More time gives more chances for a worse event"
+    ],
+    "answer": 2,
+    "explanation": "It is a maximum over the whole period, so adding data can never make it smaller."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

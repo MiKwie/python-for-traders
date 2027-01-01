@@ -1,0 +1,27 @@
+{
+  "day": 13,
+  "module": 2,
+  "title": "Dictionaries: portfolio holdings",
+  "objective": "Look up values by name instead of by position.",
+  "concept": "A **dictionary** maps **keys** to **values** in curly brackets:\n\n```\nholdings = {\"AAPL\": 100, \"MSFT\": 40}\n```\n\n- Read: `holdings[\"AAPL\"]`\n- Add or update: `holdings[\"NVDA\"] = 25`\n- Check: `\"TSLA\" in holdings`\n- Safe read: `holdings.get(\"TSLA\", 0)` returns 0 if the key is missing\n\nReading a missing key with square brackets raises a `KeyError`.",
+  "trading_example": "A portfolio is a natural dictionary: symbol to size. A trade record is one too: field name to value. You never need to remember that \"price is the third column\".",
+  "challenge": "Write `apply_fill(holdings, symbol, quantity)`. It adds `quantity` to the current position, treating a missing symbol as 0, and returns the dictionary. Sells use a negative quantity.",
+  "hints": [
+    "`holdings.get(symbol, 0)` gives the current size, or 0.",
+    "Store the new size with `holdings[symbol] = ...`"
+  ],
+  "solution_explanation": "`.get(symbol, 0)` covers both cases in one line: existing positions are adjusted and new ones start from zero.",
+  "takeaway": "Dictionaries look things up by name. Use `.get()` when a key may be missing.",
+  "quiz": {
+    "question": "`book = {\"AAPL\": 100}`. What does `book[\"TSLA\"]` do?",
+    "options": [
+      "Returns 0",
+      "Adds TSLA with size 0",
+      "Raises a KeyError"
+    ],
+    "answer": 2,
+    "explanation": "Square brackets demand that the key exists. Use `.get(\"TSLA\", 0)` for a default."
+  },
+  "packages": [],
+  "datasets": []
+}

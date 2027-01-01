@@ -1,0 +1,27 @@
+{
+  "day": 11,
+  "module": 2,
+  "title": "Lists: a series of closes",
+  "objective": "Store many values in order and summarise them.",
+  "concept": "A **list** holds values in order, inside square brackets:\n\n```\ncloses = [238.03, 235.93, 235.74]\n```\n\nUseful tools:\n\n- `len(closes)`: how many items\n- `sum(closes)`, `min(closes)`, `max(closes)`\n- `closes.append(235.33)`: add one item at the end\n- `price in closes`: is this value in the list?\n\nA list can grow. Start with an empty one, `[]`, and append to it in a loop.",
+  "trading_example": "A price history is a list: one close after another, in time order. The numbers below are genuine AAPL closes from 3 to 7 March 2025, taken from the course dataset.",
+  "challenge": "Using the AAPL closes for 10-14 March 2025, calculate `average` and `close_range` (highest minus lowest).",
+  "hints": [
+    "An average is `sum(...)` divided by `len(...)`.",
+    "The range is `max(closes) - min(closes)`."
+  ],
+  "solution_explanation": "Using `len(closes)` instead of typing 5 means the code still works when the list grows.",
+  "takeaway": "A list keeps values in order, ready for `len`, `sum`, `min` and `max`.",
+  "quiz": {
+    "question": "What does `prices.append(101)` do?",
+    "options": [
+      "Adds 101 to every price",
+      "Creates a new list containing only 101",
+      "Adds 101 to the end of the list"
+    ],
+    "answer": 2,
+    "explanation": "`append` changes the existing list by adding one item at the end."
+  },
+  "packages": [],
+  "datasets": []
+}

@@ -1,0 +1,31 @@
+{
+  "day": 61,
+  "module": 7,
+  "title": "Trading rules: from idea to specification",
+  "objective": "Translate a vague trading idea into rules a computer can follow.",
+  "concept": "\"Buy strength\" is not a rule. A testable strategy answers every one of these:\n\n1. **Market**: what do you trade, on which timeframe?\n2. **Entry**: which exact condition?\n3. **Exit**: which exact condition?\n4. **Size**: how much?\n5. **Timing**: when is the signal known, and when do you trade?\n\nIn code, each rule becomes a True/False column. Name it after what it means: `uptrend`, `calm`. Combining named rules reads like a sentence:\n\n```\nentry = uptrend & calm\n```\n\nWrite the rules down **before** you look at results. Changing them afterwards to improve the outcome is how people fool themselves.",
+  "trading_example": "Example specification: \"S&P 500, daily. Be long when the close is above its 200-day average and 20-day volatility is below 20%. Otherwise hold cash. Decide at the close, trade the next day.\"",
+  "challenge": "Turn this idea into code. \"Buy a dip in an uptrend\": the close is above its **slow** average, but below its **fast** average. Write `dip_in_uptrend(close, fast=10, slow=100)` that returns a True/False Series.",
+  "hints": [
+    "Name the parts: `uptrend = close > close.rolling(slow).mean()` and `dip = ...`",
+    "Combine them with `&`. Comparisons with NaN are False, so the warm-up handles itself."
+  ],
+  "solution_explanation": "Two vague words, \"dip\" and \"uptrend\", now have exact definitions. Someone else could disagree with them, but nobody can misread them.",
+  "takeaway": "If a rule cannot be written as True or False, it is not a rule yet.",
+  "quiz": {
+    "question": "Why write the rules before looking at the results?",
+    "options": [
+      "To avoid adjusting them until the past looks good",
+      "To save computing time",
+      "Because Python requires it"
+    ],
+    "answer": 0,
+    "explanation": "Rules tuned to known results describe the past and often fail afterwards."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "sp500"
+  ]
+}

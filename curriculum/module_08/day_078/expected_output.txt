@@ -1,0 +1,6 @@
+sp500  hold   CAGR  21.6%  max DD -18.9%  Calmar 1.14
+sp500  trend  CAGR  15.6%  max DD  -8.5%  Calmar 1.83
+gold   hold   CAGR  33.1%  max DD -10.9%  Calmar 3.04
+gold   trend  CAGR  27.3%  max DD  -9.2%  Calmar 2.98
+btcusd hold   CAGR  74.1%  max DD -32.0%  Calmar 2.31
+btcusd trend  CAGR  26.8%  max DD -35.0%  Calmar 0.77

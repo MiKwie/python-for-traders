@@ -1,0 +1,4 @@
+Number of returns: 751
+Mean: 0.1163%
+Standard deviation: 1.6120%
+Up days: 412

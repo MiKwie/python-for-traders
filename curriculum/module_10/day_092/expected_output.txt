@@ -1,0 +1,6 @@
+aapl: 752 rows
+  Largest move: 15.3%
+  Longest gap: 4 days
+gold: 755 rows
+  Largest move: 5.7%
+  Longest gap: 4 days

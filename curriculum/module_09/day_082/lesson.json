@@ -1,0 +1,28 @@
+{
+  "day": 82,
+  "module": 9,
+  "title": "HTTP requests: ask politely",
+  "objective": "Build request URLs and react correctly to status codes.",
+  "concept": "APIs use **HTTP**. A request has a URL, **parameters** and sometimes headers. The response has a **status code** and a body:\n\n- `200`: success\n- `400` / `404`: your request is wrong. Do not repeat it unchanged.\n- `401` / `403`: missing or invalid permission\n- `429`: too many requests. Wait, then retry.\n- `500` and above: problem at the server. Wait, then retry.\n\nBuild the parameters safely with `urlencode`:\n\n```\nfrom urllib.parse import urlencode\nurlencode({\"symbol\": \"BTCUSDT\", \"limit\": 5})\n```\n\nAlways set a **timeout** in real code. Otherwise your program may wait forever.",
+  "trading_example": "Ignoring a 429 gets your IP address banned, possibly while you have open positions. The usual cure is **exponential backoff**: wait 1 second, then 2, then 4.\n\nThe browser course cannot reach the internet, so the example uses a small stand-in for a server.",
+  "challenge": "Write `next_step(status, attempt, max_attempts=4)`. `attempt` counts from 0. Return:\n\n- `\"ok\"` for 200\n- the waiting time `2 ** attempt` for 429 or any status of 500 and above, if attempts remain (`attempt + 1 < max_attempts`)\n- `\"give up\"` in every other case",
+  "hints": [
+    "Name the condition: `can_retry = status == 429 or status >= 500`.",
+    "Combine it with `attempt + 1 < max_attempts`."
+  ],
+  "solution_explanation": "Retrying a 404 makes no sense, because the same wrong request gives the same answer. The limit on attempts prevents an endless loop during a long outage.",
+  "takeaway": "Retry 429 and 5xx with growing pauses. Fix 4xx errors instead of repeating them.",
+  "quiz": {
+    "question": "You receive status 429. What should your program do?",
+    "options": [
+      "Retry immediately in a loop",
+      "Wait and then retry, with increasing pauses",
+      "Assume the symbol does not exist"
+    ],
+    "answer": 1,
+    "explanation": "429 means you are sending too many requests. Retrying at once makes it worse."
+  },
+  "packages": [],
+  "datasets": [],
+  "local_exercise": "A real request with retries, for your own computer (`pip install requests`):\n\n```\nimport time\nimport requests\n\nurl = \"https://data-api.binance.vision/api/v3/ticker/price\"\nfor attempt in range(4):\n    response = requests.get(url, params={\"symbol\": \"BTCUSDT\"}, timeout=10)\n    if response.status_code == 200:\n        print(response.json())\n        break\n    if response.status_code != 429 and response.status_code < 500:\n        raise RuntimeError(f\"Request rejected: {response.status_code}\")\n    time.sleep(2 ** attempt)\n```"
+}

@@ -1,0 +1,33 @@
+{
+  "day": 57,
+  "module": 6,
+  "title": "Equity curves: the story of a strategy",
+  "objective": "Plot the growth of an account against a benchmark.",
+  "concept": "An **equity curve** is capital multiplied by cumulative growth:\n\n```\nequity = capital * (1 + returns).cumprod()\n```\n\nThe first return is NaN. Use `.fillna(0)` so the curve starts at the full capital.\n\nAlways show a **benchmark**. Making 15% is not impressive if buying the index made 20%.\n\n`ax.fill_between(x, y1, y2, alpha=0.2)` shades an area. Add `where=condition` to shade only part of it, for example where the strategy is ahead.",
+  "trading_example": "Look at the shape, not just the end point. Is the growth steady, or does it come from three lucky weeks? Did it stop working a year ago? A single performance figure hides all of that.",
+  "challenge": "Write `equity_curve(returns, capital=10_000)`. Treat missing returns as 0 and return the account value as a Series.",
+  "hints": [
+    "Fill first: `returns.fillna(0)`.",
+    "Then `(1 + ...).cumprod()` multiplied by `capital`."
+  ],
+  "solution_explanation": "After +10% and -10% the account stands at 9,900 rather than 10,000. Compounding makes losses weigh more than equal gains.",
+  "takeaway": "Show equity next to a benchmark, and judge the shape as well as the end.",
+  "quiz": {
+    "question": "A strategy made 15% while the index made 20%. What does the benchmark tell you?",
+    "options": [
+      "The strategy worked well",
+      "The strategy added no value over simply holding the index",
+      "The index was overvalued"
+    ],
+    "answer": 1,
+    "explanation": "Without the benchmark, 15% would have looked like success. Risk may still differ, so compare drawdowns as well."
+  },
+  "packages": [
+    "pandas",
+    "matplotlib"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500"
+  ]
+}

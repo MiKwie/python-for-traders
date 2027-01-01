@@ -1,0 +1,31 @@
+{
+  "day": 71,
+  "module": 8,
+  "title": "Backtesting fundamentals",
+  "objective": "Build the smallest correct backtest and know what it assumes.",
+  "concept": "A backtest answers: \"what would these rules have earned?\" The smallest correct version is three lines:\n\n```\nposition = signal.shift(1).fillna(0)\nreturns = close.pct_change().fillna(0)\nstrategy = position * returns\n```\n\nThe assumptions behind it:\n\n- The signal is known at the close of day t.\n- The position earns the return from close t to close t + 1.\n- You can trade at the close, with no costs and any size.\n\nA backtest cannot prove that a strategy will work. It can only show that an idea did **not** work, or that it deserves a closer look.",
+  "trading_example": "In reality you cannot see the close and trade at that same close. A closing auction order or the next open is realistic. For daily trend strategies the difference is small. For short-term ones it can decide everything.",
+  "challenge": "Write `backtest(close, signal)` that returns a DataFrame with the columns `position`, `returns` and `strategy`, in that order, without any NaN.",
+  "hints": [
+    "Shift the signal by one row and fill the first value with 0.",
+    "Build the table with `pd.DataFrame({\"position\": ..., \"returns\": ..., \"strategy\": ...})`."
+  ],
+  "solution_explanation": "The signal on row 0 earns the return on row 1. The signal on row 1 is 0, so the fall on row 2 is avoided. This one-row delay is the heart of an honest backtest.",
+  "takeaway": "Position is yesterday's signal. Everything else builds on that.",
+  "quiz": {
+    "question": "What can a good backtest prove?",
+    "options": [
+      "That the strategy will be profitable",
+      "Only that the idea deserves further testing",
+      "That the risk is low"
+    ],
+    "answer": 1,
+    "explanation": "The past is one sample. Good results are a reason to continue testing, not a guarantee."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "sp500"
+  ]
+}

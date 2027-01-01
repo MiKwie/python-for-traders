@@ -1,0 +1,32 @@
+{
+  "day": 29,
+  "module": 3,
+  "title": "Missing data: find it, then decide",
+  "objective": "Detect gaps and choose a safe way to handle them.",
+  "concept": "pandas marks missing values as `NaN`, \"not a number\".\n\n- `df.isna().sum()`: count gaps per column\n- `df.dropna()`: remove rows with gaps\n- `df.ffill()`: carry the last known value **forward**\n\nNever use `bfill()` on prices. It fills today's gap with **tomorrow's** price, and that is look-ahead bias.\n\n`pd.concat([a, b], axis=1)` puts two Series side by side and matches them by date. Dates missing from one side become NaN.",
+  "trading_example": "Bitcoin trades every day and AAPL does not. Joining them creates genuine gaps at weekends and holidays. Dropping those days gives a fair comparison. Filling forward would suggest AAPL traded on Sunday with a zero return.",
+  "challenge": "Using the joined table `both`, create `missing_aapl` (number of dates without an AAPL price), `aligned` (only complete rows) and `carried` (gaps filled with the last known price).",
+  "hints": [
+    "Count with `both[\"AAPL\"].isna().sum()`.",
+    "Use `.dropna()` for complete rows and `.ffill()` to carry prices forward."
+  ],
+  "solution_explanation": "The first rows of `carried` are still NaN, because there is no earlier AAPL price to carry forward. That is honest: the price was not known yet.",
+  "takeaway": "Count gaps first. Drop them or fill forward, but never backward.",
+  "quiz": {
+    "question": "Why is `bfill()` dangerous on prices?",
+    "options": [
+      "It deletes rows",
+      "It is slow",
+      "It uses future prices to fill past gaps"
+    ],
+    "answer": 2,
+    "explanation": "On the day of the gap, tomorrow's price was unknown. Using it is look-ahead bias."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "btcusd"
+  ]
+}

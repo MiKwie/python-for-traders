@@ -1,0 +1,27 @@
+{
+  "day": 12,
+  "module": 2,
+  "title": "Tuples: fixed records",
+  "objective": "Group values that belong together and unpack them into names.",
+  "concept": "A **tuple** is a fixed group of values in round brackets:\n\n```\ntrade = (\"AAPL\", 185.5, 100)\n```\n\nIt looks like a list, but it **cannot be changed** after creation. That suits records that should never be edited, such as a completed fill.\n\n**Unpacking** gives each part a name in one line:\n\n```\nsymbol, price, size = trade\n```\n\nThe number of names must match the number of values. Functions can also return several values at once, as a tuple.",
+  "trading_example": "An execution report is final. Price, size and time belong together and must not change by accident. A tuple protects the record, and unpacking makes the parts readable.",
+  "challenge": "Write `price_bounds(prices)` that returns a tuple with the lowest price first and the highest second. Then unpack its result for `closes` into `low` and `high`.",
+  "hints": [
+    "Return two values separated by a comma: `return min(prices), ...`",
+    "Unpack with `low, high = price_bounds(closes)`."
+  ],
+  "solution_explanation": "The comma creates the tuple. The caller unpacks it in the same order, so the function's order is part of its contract.",
+  "takeaway": "Use tuples for fixed records, and unpack them into clear names.",
+  "quiz": {
+    "question": "What happens if you try to change a value inside a tuple?",
+    "options": [
+      "The value changes",
+      "Python raises an error",
+      "The tuple becomes a list"
+    ],
+    "answer": 1,
+    "explanation": "Tuples are immutable: they cannot be changed after creation."
+  },
+  "packages": [],
+  "datasets": []
+}

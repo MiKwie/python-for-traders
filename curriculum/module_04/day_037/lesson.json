@@ -1,0 +1,34 @@
+{
+  "day": 37,
+  "module": 4,
+  "title": "Correlation: diversification in numbers",
+  "objective": "Measure how assets move together, using returns.",
+  "concept": "**Correlation** runs from -1 (opposite) through 0 (unrelated) to +1 (together).\n\n```\nreturns.corr()             # full table\na.corr(b)                  # one pair\na.rolling(60).corr(b)      # changing over time\n```\n\nAlways correlate **returns**, never prices. Two rising price series look highly correlated even when their daily moves have nothing in common.\n\nAlign the dates first and drop gaps **before** calculating returns, so every return covers the same period.",
+  "trading_example": "Three positions with a correlation of 0.9 are close to one large position. Correlations also tend to rise in a sell-off, just when you need diversification most. That is why the rolling view matters.",
+  "challenge": "Write `least_correlated(prices, name)`. It returns the name of the **other** column whose returns have the lowest correlation with `name`.",
+  "hints": [
+    "`prices.pct_change().dropna().corr()[name]` is the column of correlations with `name`.",
+    "Remove the asset itself with `.drop(name)`, then use `.idxmin()`."
+  ],
+  "solution_explanation": "`idxmin` returns the label of the lowest value rather than the value itself. That label is the best diversifier in this sample.",
+  "takeaway": "Correlate returns, not prices, and check how the relationship changes over time.",
+  "quiz": {
+    "question": "Why not correlate price levels?",
+    "options": [
+      "Prices are never correlated",
+      "Trending prices look related even when their daily moves are not",
+      "pandas only accepts returns"
+    ],
+    "answer": 1,
+    "explanation": "A shared trend creates a high correlation that says little about daily co-movement."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

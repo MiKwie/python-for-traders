@@ -1,0 +1,4 @@
+https://api.example.com/candles?symbol=BTCUSDT&interval=1h&limit=5
+Attempt 1: status 429, wait 1s
+Attempt 2: status 503, wait 2s
+Attempt 3: success

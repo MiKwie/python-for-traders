@@ -1,0 +1,7 @@
+Month 1: 10,200.00
+Month 2: 10,404.00
+Month 3: 10,612.08
+Month 4: 10,824.32
+Month 5: 11,040.81
+Month 6: 11,261.62
+Total growth: 12.62%

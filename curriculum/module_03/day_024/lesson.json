@@ -1,0 +1,27 @@
+{
+  "day": 24,
+  "module": 3,
+  "title": "Dates: calendars and holding periods",
+  "objective": "Convert text to dates and calculate with them.",
+  "concept": "Text such as `\"2025-03-14\"` is not a date until you convert it:\n\n```\nfrom datetime import date, timedelta\nd = date.fromisoformat(\"2025-03-14\")\n```\n\nThen you can:\n\n- Subtract dates: `(d2 - d1).days`\n- Move in time: `d + timedelta(days=7)`\n- Get the weekday: `d.weekday()` gives 0 for Monday up to 6 for Sunday\n- Format: `d.strftime(\"%d %b %Y\")` gives `14 Mar 2025`\n\nFor other formats use `datetime.strptime(\"14/03/2025\", \"%d/%m/%Y\").date()`.",
+  "trading_example": "Holding periods, expiries and rollovers are date arithmetic. Formats matter too: 03/04/2025 is 4 March in New York and 3 April in London. Always state the format.",
+  "challenge": "Write `next_weekday(d)` that returns the next day after `d` that is not a Saturday or Sunday. (Exchange holidays are ignored here.)",
+  "hints": [
+    "Start with `d + timedelta(days=1)`. Saturday is weekday 5 and Sunday is 6.",
+    "If the result falls on 5, add 2 more days. If it falls on 6, add 1."
+  ],
+  "solution_explanation": "14 March 2025 was a Friday, so the function skips to Monday the 17th. Real trading calendars also need a holiday list.",
+  "takeaway": "Convert text to dates once, with an explicit format, then calculate.",
+  "quiz": {
+    "question": "What is `(date(2025, 3, 14) - date(2025, 3, 10)).days`?",
+    "options": [
+      "5",
+      "\"4 days\"",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Subtracting dates gives a time difference, and `.days` is a whole number."
+  },
+  "packages": [],
+  "datasets": []
+}

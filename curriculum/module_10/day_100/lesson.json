@@ -1,0 +1,36 @@
+{
+  "day": 100,
+  "module": 10,
+  "title": "Project 10: your research application",
+  "objective": "Connect all the parts and review the complete workflow.",
+  "concept": "Everything comes together in one function that runs the whole pipeline:\n\nload → validate → indicators → signals → backtest → metrics → chart → report\n\nNotice how short it is. Each line calls a part you built and tested yourself.\n\n**Where to go from here**\n\n- Press **Download my project** below for one script with all your parts.\n- Replace the strategy and keep the engine.\n- Try other markets and walk-forward tests.\n- Paper-trade for months before you risk money.\n\nYou started with `entry_price = 185.50`. Now you can build, test and question a trading idea in code. Congratulations!",
+  "trading_example": "Judge the outcome by the rule you set on Day 94. If the strategy does not beat buy and hold out-of-sample, the correct conclusion is to reject it. Rejecting ideas cheaply is exactly what this application is for.",
+  "challenge": "Write `run_research(path, config, split)`. Return a tuple: the **report text** and the **figure**.\n\n- Raise a `ValueError` if validation finds any problem that starts with `\"ERROR\"`.\n- Evaluate only rows that are `ready`.\n- In-sample is before `split`, out-of-sample is from `split` onward.\n- `results` has four labels, in this order: `In-sample strategy`, `In-sample hold`, `Out-of-sample strategy`, `Out-of-sample hold`. Use the columns `net` and `returns`.\n- Use `config.describe()` as the description and as the chart title.",
+  "hints": [
+    "Stop at errors with a loop: `for problem in problems: if problem.startswith(\"ERROR\"): raise ValueError(problem)`.",
+    "`active = result[result[\"ready\"]]`, then `before = active[active.index < split]` and `after = active[active.index >= split]`.",
+    "Build the results dictionary with four calls to `performance`, then `return build_report(...), plot_backtest(active, ...)`."
+  ],
+  "solution_explanation": "Your application loads genuine data, checks it, applies a documented strategy, simulates it with costs and reports honestly, including an out-of-sample comparison with buy and hold. That is a real research workflow. The strategy is the replaceable part. The process is what you keep.",
+  "takeaway": "The strategy is replaceable. An honest process is what makes you a better researcher.",
+  "quiz": {
+    "question": "Your strategy underperforms buy and hold out-of-sample. What is the professional response?",
+    "options": [
+      "Adjust the windows until it wins",
+      "Reject the hypothesis and document the result",
+      "Leave the out-of-sample part out of the report"
+    ],
+    "answer": 1,
+    "explanation": "A documented rejection saves you from testing, or trading, the same idea again."
+  },
+  "packages": [
+    "numpy",
+    "pandas",
+    "plotly"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold"
+  ]
+}

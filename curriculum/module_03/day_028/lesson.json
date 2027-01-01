@@ -1,0 +1,31 @@
+{
+  "day": 28,
+  "module": 3,
+  "title": "DataFrames: select and filter",
+  "objective": "Pick rows and columns, filter by condition, and add columns.",
+  "concept": "Select rows by date label with `.loc`, or by position with `.iloc`:\n\n```\ndf.loc[\"2025-03\"]                      # all of March 2025\ndf.loc[\"2025-03-03\":\"2025-03-07\"]      # both ends included\ndf.iloc[-5:]                           # last five rows\n```\n\nFilter with a condition. It creates a column of True/False values and keeps the True rows:\n\n```\ndf[df[\"volume\"] > 100_000_000]\n```\n\nCombine conditions with `&` and `|`, with **brackets around each one**. The words `and` and `or` do not work here.\n\nAdd a column by assigning to it: `df[\"range\"] = df[\"high\"] - df[\"low\"]`. It is calculated for every row at once.",
+  "trading_example": "\"Show me every high-volume down day\" is one filter. Add up the True values and you have a count, because True counts as 1.",
+  "challenge": "Add a column `body` equal to close minus open. Then create `strong`, a DataFrame with only the rows from **2024** where `body` is greater than 4.",
+  "hints": [
+    "Assign the column first: `df[\"body\"] = ...`",
+    "Take the year with `df.loc[\"2024\"]`, store it, then filter that table on `body`."
+  ],
+  "solution_explanation": "Filtering in two steps keeps each line simple. `.loc[\"2024\"]` works because the index holds real dates.",
+  "takeaway": "Use `.loc` for dates, conditions for filters, and assignment for new columns.",
+  "quiz": {
+    "question": "Which filter is written correctly?",
+    "options": [
+      "df[df[\"close\"] > 200 and df[\"volume\"] > 1000]",
+      "df[(df[\"close\"] > 200) & (df[\"volume\"] > 1000)]",
+      "df[\"close\" > 200 & \"volume\" > 1000]"
+    ],
+    "answer": 1,
+    "explanation": "pandas needs `&` with brackets around each condition."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

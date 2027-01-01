@@ -1,0 +1,35 @@
+{
+  "day": 40,
+  "module": 4,
+  "title": "Review: an asset risk report",
+  "objective": "Combine return, volatility, drawdown and tail risk into one report.",
+  "concept": "You can now describe any asset with a handful of numbers:\n\n- **CAGR**: how fast it grew\n- **Volatility**: how much it moved\n- **Maximum drawdown**: the worst fall\n- **VaR**: a bad day\n\nBuild a table by collecting one dictionary per asset in a list, then calling `pd.DataFrame(rows)`. Each dictionary becomes one row. `.set_index(\"asset\")` moves a column into the row labels.\n\nOne caution: this data covers 2023 to 2025. A three-year sample describes those three years. It is not a forecast.",
+  "trading_example": "A one-page comparison is where asset allocation starts. Dividing CAGR by volatility gives a rough reward-to-risk figure, which makes a calm asset and a wild one comparable.",
+  "challenge": "Write `risk_report(close, periods=252)` that returns a dictionary with `cagr`, `vol`, `max_dd` and `ratio` (CAGR divided by volatility).",
+  "hints": [
+    "Calculate `returns = close.pct_change().dropna()` once at the top.",
+    "Store `cagr` and `vol` in variables so you can divide them for `ratio`."
+  ],
+  "solution_explanation": "Each metric is one line you already know. Wrapping them in a function means every asset is measured in exactly the same way.",
+  "takeaway": "Measure every asset with the same function, and remember that the sample is short.",
+  "quiz": {
+    "question": "Why use 365 periods for Bitcoin and 252 for stocks?",
+    "options": [
+      "Bitcoin is more volatile",
+      "To make the results look similar",
+      "Bitcoin trades every calendar day"
+    ],
+    "answer": 2,
+    "explanation": "The factor is the number of return observations per year."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

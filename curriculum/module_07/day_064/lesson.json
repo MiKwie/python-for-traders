@@ -1,0 +1,32 @@
+{
+  "day": 64,
+  "module": 7,
+  "title": "Breakout strategies: Donchian channels",
+  "objective": "Code a breakout with separate entry and exit levels.",
+  "concept": "A **Donchian breakout** buys a new N-day high and sells a new M-day low, usually with M smaller than N.\n\n```\nupper = high.rolling(20).max().shift(1)\nlower = low.rolling(10).min().shift(1)\n```\n\nThe `shift(1)` is essential. It compares today's close with the **previous** days' range.\n\nBetween the two levels you **keep** your position, so the signal needs memory. The trick: mark entries with 1, exits with 0, everything else as NaN, and then fill forward:\n\n```\nsignal = pd.Series(float(\"nan\"), index=df.index)\nsignal[entry] = 1\nsignal[exit_] = 0\nsignal = signal.ffill().fillna(0)\n```",
+  "trading_example": "The Turtle traders made this approach famous in the 1980s. The gap between entry and exit level gives the trade room to breathe, at the cost of returning some open profit.",
+  "challenge": "Write `hold_between(entry, exit_)`. Given two True/False Series, return a 1/0 Series: 1 from an entry until the next exit. If both are True on the same day, the exit wins.",
+  "hints": [
+    "Create a Series of NaN with the same index: `pd.Series(float(\"nan\"), index=entry.index)`.",
+    "Set entries first and exits second, so the exit overwrites. Then use `.ffill().fillna(0).astype(int)`."
+  ],
+  "solution_explanation": "Forward filling carries the last decision along until a new one arrives. You can reuse this for any strategy with different entry and exit rules.",
+  "takeaway": "Entry and exit rules that differ need memory. Mark, then fill forward.",
+  "quiz": {
+    "question": "What happens without `.shift(1)` on the channel?",
+    "options": [
+      "You would get more trades",
+      "A close can never exceed a high that includes today",
+      "Nothing changes"
+    ],
+    "answer": 1,
+    "explanation": "Today's close is at most today's high, and that is already part of the window. The breakout would never trigger."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "gold",
+    "btcusd"
+  ]
+}

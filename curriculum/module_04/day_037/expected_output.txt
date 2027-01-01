@@ -1,0 +1,8 @@
+        aapl  sp500  gold  btcusd
+aapl    1.00   0.69  0.01    0.18
+sp500   0.69   1.00  0.05    0.30
+gold    0.01   0.05  1.00    0.08
+btcusd  0.18   0.30  0.08    1.00
+AAPL/SPX using prices: 0.90
+AAPL/SPX using returns: 0.69
+60-day range: 0.31 to 0.91

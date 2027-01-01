@@ -1,0 +1,5 @@
+Skipped: could not convert string to float: 'n/a'
+Skipped: could not convert string to float: ''
+Valid: [1.085, 1.0862, 1.0871]
+Share of bad values: 40%
+Rejected: risk 0.5 is outside 0 to 0.05

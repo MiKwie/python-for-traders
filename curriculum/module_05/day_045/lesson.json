@@ -1,0 +1,32 @@
+{
+  "day": 45,
+  "module": 5,
+  "title": "ATR: average true range",
+  "objective": "Measure volatility in price terms, including gaps, and use it for stops.",
+  "concept": "The **true range** is the largest of three distances:\n\n- high minus low\n- high minus the previous close (absolute)\n- low minus the previous close (absolute)\n\nThe last two capture overnight gaps. Put them side by side and take the maximum of each **row**:\n\n```\npd.concat([a, b, c], axis=1).max(axis=1)\n```\n\n`axis=1` means \"across the columns\".\n\n**ATR** smooths the true range with Wilder's average, just like RSI: `ewm(alpha=1 / 14, adjust=False)`.",
+  "trading_example": "A 5-dollar stop is wide on a quiet stock and tight on a wild one. A stop of 2 ATR adapts to the instrument. Combined with fixed risk, position size shrinks when volatility grows.",
+  "challenge": "Write `true_range(df)` that returns the true range for every row. On the first row there is no previous close, so it is simply high minus low.",
+  "hints": [
+    "`previous = df[\"close\"].shift(1)`, then build the three distances.",
+    "`.max(axis=1)` skips NaN, so the first row takes care of itself."
+  ],
+  "solution_explanation": "On day 2 price gapped up. High minus low is only 4, but the move from the previous close was 10, which is the risk you would have carried overnight.",
+  "takeaway": "ATR measures typical movement in price units, gaps included.",
+  "quiz": {
+    "question": "Why include the previous close in the true range?",
+    "options": [
+      "To capture overnight gaps",
+      "To smooth the result",
+      "To make it a percentage"
+    ],
+    "answer": 0,
+    "explanation": "A gap creates risk that today's high-low range does not show."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold"
+  ]
+}

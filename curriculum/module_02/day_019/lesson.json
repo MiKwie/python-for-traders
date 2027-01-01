@@ -1,0 +1,27 @@
+{
+  "day": 19,
+  "module": 2,
+  "title": "Modules: use Python's toolbox",
+  "objective": "Import ready-made tools from Python's standard library.",
+  "concept": "A **module** is a file of ready-made code. Load one with `import`:\n\n```\nimport math\nmath.sqrt(252)\n```\n\nOr take just what you need: `from statistics import mean, stdev`.\n\nUseful modules for traders:\n\n- `math`: `sqrt`, `log`, `floor`\n- `statistics`: `mean`, `median`, `stdev`\n- `random`: simulations\n\nImports go at the top of the file. `import numpy as np` gives a module a short nickname, which you will see a lot from Day 31.",
+  "trading_example": "Volatility is the standard deviation of returns. To annualise a daily figure, multiply by the square root of the number of trading days: 252 for stocks, 365 for crypto.",
+  "challenge": "Write `annualised_vol(returns, periods=252)` using `stdev` and `math.sqrt`. Return `0.0` when there are fewer than 2 returns.",
+  "hints": [
+    "`stdev` needs at least two values, so check `len(returns)` first.",
+    "Multiply `stdev(returns)` by `math.sqrt(periods)`."
+  ],
+  "solution_explanation": "The `periods` parameter lets one function serve stocks (252) and crypto (365). Volatility scales with the square root of time, not with time itself.",
+  "takeaway": "Import tested tools instead of rewriting them.",
+  "quiz": {
+    "question": "After `import math`, how do you call the square root?",
+    "options": [
+      "sqrt(252)",
+      "math.sqrt(252)",
+      "math(sqrt, 252)"
+    ],
+    "answer": 1,
+    "explanation": "`import math` keeps the tools under the module's name. `from math import sqrt` would allow the short form."
+  },
+  "packages": [],
+  "datasets": []
+}

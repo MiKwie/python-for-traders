@@ -1,0 +1,4 @@
+INFO     size 50 accepted
+WARNING  size 250 above limit 100, reduced
+ERROR    connection lost
+The debug line is hidden because the level is INFO

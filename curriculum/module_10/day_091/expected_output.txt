@@ -1,0 +1,4 @@
+Date index: True
+In order: True
+Duplicates: False
+Columns: ['open', 'high', 'low', 'close', 'volume']

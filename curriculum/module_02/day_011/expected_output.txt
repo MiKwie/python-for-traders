@@ -1,0 +1,5 @@
+Days: 5
+Highest close: 239.07
+Average close: 236.82
+Days after update: 6
+Lowest close: 227.48

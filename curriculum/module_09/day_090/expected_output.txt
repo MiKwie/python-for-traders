@@ -1,0 +1,4 @@
+INFO     order 15000 accepted
+WARNING  order 25000 rejected: order value 25,000 too large
+INFO     order 10000 accepted
+WARNING  order 5000 rejected: daily loss limit reached

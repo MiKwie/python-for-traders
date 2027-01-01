@@ -1,0 +1,35 @@
+{
+  "day": 50,
+  "module": 5,
+  "title": "Review: an indicator dashboard",
+  "objective": "Combine several indicators into one market overview.",
+  "concept": "Halfway! You can now build indicators from first principles. The three families:\n\n- **Trend**: SMA, EMA\n- **Momentum**: RSI, rate of change\n- **Volatility**: ATR, Bollinger Bands\n\nIndicators from the same family say nearly the same thing. RSI, %B and the stochastic often agree because they use the same closes. Agreement between them is not independent confirmation.\n\n`np.select` handles several cases, like if/elif for whole columns:\n\n```\nnp.select([cond1, cond2], [\"A\", \"B\"], default=\"C\")\n```",
+  "trading_example": "A dashboard reads the same measures across markets. It directs your attention to where something is happening. It does not place trades.",
+  "challenge": "Write `classify(close, fast=20, slow=50)` that returns an array or Series of labels:\n\n- `\"UP\"` when close > fast SMA **and** fast SMA > slow SMA\n- `\"DOWN\"` when close < fast SMA **and** fast SMA < slow SMA\n- `\"MIXED\"` otherwise (including the warm-up)",
+  "hints": [
+    "Create `up` and `down` as two True/False Series.",
+    "Then return `np.select([up, down], [\"UP\", \"DOWN\"], default=\"MIXED\")`."
+  ],
+  "solution_explanation": "Comparisons with NaN are False, so the warm-up falls through to \"MIXED\" without any special code.",
+  "takeaway": "Pick one indicator per family. More of the same is not more evidence.",
+  "quiz": {
+    "question": "RSI and %B are both high. Is that two independent confirmations?",
+    "options": [
+      "No, both are calculated from the same recent closes",
+      "Yes, they are different indicators",
+      "Yes, if both use 14 periods"
+    ],
+    "answer": 0,
+    "explanation": "They measure closely related things, so they tend to agree."
+  },
+  "packages": [
+    "numpy",
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500",
+    "gold",
+    "btcusd"
+  ]
+}

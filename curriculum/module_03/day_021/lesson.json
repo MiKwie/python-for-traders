@@ -1,0 +1,29 @@
+{
+  "day": 21,
+  "module": 3,
+  "title": "Files: read and write text",
+  "objective": "Open a file, read its lines, and write your own.",
+  "concept": "Open a file with `with`, which closes it for you afterwards:\n\n```\nwith open(\"data/aapl.csv\") as file:\n    header = file.readline()\n```\n\n- `file.readline()` reads one line\n- `file.read()` reads everything\n- `for line in file:` walks through the lines\n\nTo write, open in `\"w\"` mode: `open(\"notes.txt\", \"w\")`. **This replaces an existing file.** Use `\"a\"` to append.\n\nEach line ends with an invisible newline, `\\n`. Remove it with `.strip()`.",
+  "trading_example": "Market data usually arrives as text files. Before any analysis, look at the first few lines: what are the columns, and in which order? This file holds genuine AAPL daily prices for 2023-2025.",
+  "challenge": "Write `count_rows(path)` that returns the number of **data** rows in a CSV file, not counting the header line.",
+  "hints": [
+    "Read the header first with `file.readline()`. The loop then starts at the first data row.",
+    "Count inside `for line in file:` and return the counter after the loop."
+  ],
+  "solution_explanation": "Reading the header moves the file position forward, so the loop only sees data rows. `with` closes the file even if something goes wrong.",
+  "takeaway": "Use `with open(...)`, and look at the raw file before you analyse it.",
+  "quiz": {
+    "question": "What does `open(\"log.txt\", \"w\")` do if log.txt already exists?",
+    "options": [
+      "Adds to the end",
+      "Erases its contents",
+      "Raises an error"
+    ],
+    "answer": 1,
+    "explanation": "\"w\" starts a fresh file. Use \"a\" to keep existing content."
+  },
+  "packages": [],
+  "datasets": [
+    "aapl"
+  ]
+}

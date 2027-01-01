@@ -1,0 +1,5 @@
+{
+  "number": 4,
+  "title": "Data Analysis",
+  "summary": "Returns, volatility, correlation and drawdowns with NumPy and pandas."
+}

@@ -1,0 +1,33 @@
+{
+  "day": 30,
+  "module": 3,
+  "title": "Review: a clean data loader",
+  "objective": "Build one reusable function that loads and checks any price file.",
+  "concept": "You can now read files, parse dates and handle gaps. Professionals put this into **one loader** that every study uses, so problems are caught at the door.\n\nUseful index tools:\n\n- `df.sort_index()`: put dates in order\n- `df.index.duplicated()`: True for each repeated date\n- `~` flips True and False in a pandas condition, like `not`\n\nSo `df[~df.index.duplicated()]` keeps the first row for each date.",
+  "trading_example": "Duplicate bars double-count returns. Unsorted bars make \"previous close\" meaningless. Both occur in real vendor files, and neither raises an error. Your loader has to look for them.",
+  "challenge": "Write `clean_prices(df)` that returns a table with dates sorted, duplicate dates removed (keep the first) and rows without a `close` dropped.",
+  "hints": [
+    "Work in three steps and store each result: sort, filter duplicates, drop gaps.",
+    "Use `df[~df.index.duplicated()]` and `df.dropna(subset=[\"close\"])`."
+  ],
+  "solution_explanation": "Each step returns a new table, so the caller's original data stays as it was. `subset=[\"close\"]` ignores gaps in columns you do not need.",
+  "takeaway": "One trusted loader beats ten quick fixes scattered across notebooks.",
+  "quiz": {
+    "question": "Why are duplicate bars a problem?",
+    "options": [
+      "pandas refuses to load them",
+      "They distort returns and counts without raising an error",
+      "They slow down plotting"
+    ],
+    "answer": 1,
+    "explanation": "Nothing fails visibly, so you have to check for them."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "btcusd",
+    "eurusd"
+  ]
+}

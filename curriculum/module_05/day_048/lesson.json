@@ -1,0 +1,32 @@
+{
+  "day": 48,
+  "module": 5,
+  "title": "Indicator functions: a reusable toolkit",
+  "objective": "Design indicator functions that are consistent and safe to combine.",
+  "concept": "Good indicator functions follow the same rules:\n\n- **Take data in, give data back.** No printing and no file reading inside.\n- **Do not change the input.** Use `df = df.copy()` before adding columns.\n- **Use parameters with sensible defaults**, not fixed numbers.\n- **Keep the index**, so results line up by date.\n\nYou can then collect several into one feature table. Functions are values too: you can store them in a dictionary and call them in a loop, as in `indicators[name](close)`.",
+  "trading_example": "Once each indicator has the same shape, applying them to a new market takes one line. The Module 10 project builds on exactly this pattern.",
+  "challenge": "Write `add_features(df, fast=20, slow=50)`. Return a **copy** of `df` with three new columns: `sma_fast`, `sma_slow` and `trend` (fast SMA divided by slow SMA, minus 1). The original must stay unchanged.",
+  "hints": [
+    "Start with `result = df.copy()` and add the columns to `result`.",
+    "`trend` is `result[\"sma_fast\"] / result[\"sma_slow\"] - 1`."
+  ],
+  "solution_explanation": "Without `.copy()`, the function would add columns to the caller's table. Such side effects are hard to trace when several strategies share the same data.",
+  "takeaway": "Same input, same output, no side effects. That makes indicators safe to combine.",
+  "quiz": {
+    "question": "Why call `df.copy()` inside the function?",
+    "options": [
+      "To make the code faster",
+      "So the caller's table is not changed",
+      "Because pandas requires it"
+    ],
+    "answer": 1,
+    "explanation": "Adding a column to the original would be visible everywhere that table is used."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "gold"
+  ]
+}

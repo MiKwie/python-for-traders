@@ -1,0 +1,27 @@
+{
+  "day": 15,
+  "module": 2,
+  "title": "Indexing: first, last and previous",
+  "objective": "Pick single items from a list by position.",
+  "concept": "Each item in a list has a position, called an **index**. Counting starts at **0**:\n\n```\ncloses[0]    # first\ncloses[1]    # second\ncloses[-1]   # last\ncloses[-2]   # second to last\n```\n\nNegative indexes count from the end. This is ideal for prices, because the latest bar is always `[-1]`, however long the history is.\n\nAsking for a position that does not exist raises an `IndexError`. Indexing also works on tuples and strings.",
+  "trading_example": "\"Close versus previous close\" is the most common comparison in trading: `closes[-1]` against `closes[-2]`. These are genuine AAPL closes from March 2025.",
+  "challenge": "Write `total_return(prices)` that returns the return from the first price to the last, as a fraction. Return `0.0` when there are fewer than 2 prices.",
+  "hints": [
+    "The first price is `prices[0]` and the last is `prices[-1]`.",
+    "Check `if len(prices) < 2:` before you index anything."
+  ],
+  "solution_explanation": "The length check protects against an empty list, where `prices[0]` would fail. AAPL lost about 6.2% between these two closes.",
+  "takeaway": "`[0]` is the first item, `[-1]` is the latest.",
+  "quiz": {
+    "question": "`prices = [10, 20, 30]`. What is `prices[1]`?",
+    "options": [
+      "10",
+      "30",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "Counting starts at 0, so index 1 is the second item."
+  },
+  "packages": [],
+  "datasets": []
+}

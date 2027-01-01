@@ -1,0 +1,31 @@
+{
+  "day": 46,
+  "module": 5,
+  "title": "Bollinger Bands: relative extremes",
+  "objective": "Build volatility bands and measure position within them.",
+  "concept": "Bollinger Bands place a channel around a moving average:\n\n```\nmiddle = close.rolling(20).mean()\nwidth = close.rolling(20).std(ddof=0)\nupper = middle + 2 * width\nlower = middle - 2 * width\n```\n\nThe standard definition uses the **population** standard deviation, `ddof=0`. pandas uses `ddof=1` by default, so set it yourself to match your charts.\n\nTwo useful extras:\n\n- **%B**: `(close - lower) / (upper - lower)`. 1 is the upper band, 0 is the lower.\n- **Bandwidth**: `(upper - lower) / middle`. Low values show a squeeze.",
+  "trading_example": "The bands contain roughly 90% of closes in practice, not the 95% that a normal distribution would suggest. A close outside the band is unusual, yet it can begin a breakout as easily as a reversal.",
+  "challenge": "Write `bollinger(close, window=20, k=2)` that returns a DataFrame with the columns `middle`, `upper`, `lower` and `percent_b`, in that order.",
+  "hints": [
+    "Build a table from a dictionary: `pd.DataFrame({\"middle\": middle, ...})`.",
+    "Remember `std(ddof=0)`, and use `k` instead of 2."
+  ],
+  "solution_explanation": "Returning a DataFrame keeps related lines together, and they share the same dates as the close.",
+  "takeaway": "Bands adapt to volatility. A touch of the band is information, not a signal.",
+  "quiz": {
+    "question": "What does a very low bandwidth show?",
+    "options": [
+      "The price will rise",
+      "Volatility has contracted",
+      "The trend is strong"
+    ],
+    "answer": 1,
+    "explanation": "A squeeze shows quiet conditions. It does not reveal the direction of the next move."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "day": 34,
+  "module": 4,
+  "title": "Cumulative returns: compounding",
+  "objective": "Turn daily returns into a growth curve.",
+  "concept": "Returns **multiply** over time. +10% then -10% is `1.10 * 0.90 = 0.99`, a loss of 1%.\n\npandas compounds a whole column with `cumprod()`, the running product:\n\n```\ngrowth = (1 + returns).cumprod()\n```\n\n`growth` shows the value of 1 invested at the start. Subtract 1 for the cumulative return.\n\n`(1 + returns).prod() - 1` gives only the final number.\n\nTo compare periods of different lengths, annualise. With n daily returns: `growth ** (252 / n) - 1`. This is the **CAGR**, the compound annual growth rate.",
+  "trading_example": "Rebasing every asset to 1 makes them comparable, whatever their price level. Here AAPL and the S&P 500 start from the same point.",
+  "challenge": "Write `cagr(prices, periods=252)` for a Series of prices. The number of returns is one less than the number of prices.",
+  "hints": [
+    "Total growth is `prices.iloc[-1] / prices.iloc[0]`.",
+    "Raise it to the power `periods / (len(prices) - 1)`, then subtract 1."
+  ],
+  "solution_explanation": "Compounding all the daily returns gives the same number as last price over first price, so you can skip the running product here.",
+  "takeaway": "Returns compound. Use `(1 + r).cumprod()`, never a running sum.",
+  "quiz": {
+    "question": "You gain 50% and then lose 50%. What is the total return?",
+    "options": [
+      "-25%",
+      "0%",
+      "-50%"
+    ],
+    "answer": 0,
+    "explanation": "1.5 times 0.5 is 0.75, a loss of 25%."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl",
+    "sp500"
+  ]
+}

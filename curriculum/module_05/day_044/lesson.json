@@ -1,0 +1,31 @@
+{
+  "day": 44,
+  "module": 5,
+  "title": "RSI: relative strength index",
+  "objective": "Build Wilder's RSI step by step.",
+  "concept": "**RSI** compares average gains with average losses on a scale from 0 to 100.\n\n1. Daily change: `change = close.diff()`\n2. Gains: `change.clip(lower=0)`. Losses: `-change.clip(upper=0)`\n3. Smooth both with Wilder's average: `ewm(alpha=1 / period, adjust=False)`\n4. `RS = gain / loss` and `RSI = 100 - 100 / (1 + RS)`\n\n`clip(lower=0)` turns everything below zero into zero.\n\nAdding `min_periods=period` hides the unreliable first values. Platforms start the smoothing in slightly different ways, so early values may differ a little from your chart.",
+  "trading_example": "Traditionally, above 70 is \"overbought\" and below 30 is \"oversold\". In a strong trend, RSI can stay above 70 for weeks. It measures the speed of a move. It is not a sell signal by itself.",
+  "challenge": "Turn the calculation into `rsi(close, period=14)`. Then calculate `next_5`, the average return over the **following** 5 days after each day with RSI below 30. (Looking forward is fine for research, but never inside a signal.)",
+  "hints": [
+    "Move the lines from the example into the function and use `period` everywhere.",
+    "Filter the forward returns: `forward[rsi(close) < 30].mean()`."
+  ],
+  "solution_explanation": "The oversold days are few and come in clusters, so this average rests on a handful of separate events. Treat it as a question to investigate, not as evidence of an edge.",
+  "takeaway": "RSI is smoothed gains against smoothed losses. High RSI means strong, not \"must fall\".",
+  "quiz": {
+    "question": "RSI is 75 in a strong uptrend. What does it tell you?",
+    "options": [
+      "The price must fall tomorrow",
+      "Recent gains have been much larger than recent losses",
+      "The stock is overvalued"
+    ],
+    "answer": 1,
+    "explanation": "RSI describes recent momentum. It says nothing about value or certainty."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "datasets": [
+    "aapl"
+  ]
+}

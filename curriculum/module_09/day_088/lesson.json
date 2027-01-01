@@ -1,0 +1,27 @@
+{
+  "day": 88,
+  "module": 9,
+  "title": "Configuration: settings outside the code",
+  "objective": "Keep parameters in a validated configuration object.",
+  "concept": "Numbers scattered through the code are hard to find and easy to forget. Collect them in one place. A **dataclass** is a compact way to define a class that mainly holds data:\n\n```\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Config:\n    symbol: str\n    risk: float = 0.01\n```\n\n- `__init__` is written for you, based on the type hints.\n- `frozen=True` blocks later changes.\n- `__post_init__` runs after creation. It is the right place for checks.\n\n`Config(**settings)` fills the fields from a dictionary, for example one loaded from JSON.\n\n**Secrets** such as API keys never belong in code or config files. Read them from environment variables with `os.environ`.",
+  "trading_example": "Save the configuration with every backtest result. Six months later you can reproduce exactly what you ran. Without it, a good result is just an anecdote.",
+  "challenge": "Create a frozen dataclass `RiskConfig` with `max_risk: float = 0.01`, `max_positions: int = 5` and `stop_atr: float = 2.0`. Raise a `ValueError` if `max_risk` is not above 0 and at most 0.05, or if `max_positions` is below 1.",
+  "hints": [
+    "Fields look like `max_positions: int = 5`.",
+    "In `__post_init__(self)`, use `if not 0 < self.max_risk <= 0.05:` and raise an error."
+  ],
+  "solution_explanation": "An invalid configuration can no longer exist. Every part of the program that receives a RiskConfig can rely on its values.",
+  "takeaway": "One validated configuration object, saved together with the results.",
+  "quiz": {
+    "question": "Where does an API key belong?",
+    "options": [
+      "In an environment variable",
+      "In the config file in your repository",
+      "At the top of the script"
+    ],
+    "answer": 0,
+    "explanation": "Files are shared, copied and published. Secrets must stay out of them."
+  },
+  "packages": [],
+  "datasets": []
+}
